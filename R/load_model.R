@@ -88,7 +88,6 @@
 #' generate("My favourite R package is", max_length = 30, strip_prompt = TRUE)
 #' }
 #'
-#' @md
 #' @export
 
 load_model <- function(url,

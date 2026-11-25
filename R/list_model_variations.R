@@ -16,7 +16,6 @@
 #' kaggle_variations("qwen-lm/qwen2.5")
 #' }
 #'
-#' @md
 #' @export
 list_model_variations <- function(model) {
   h <- sub("^https?://(www\\.)?kaggle\\.com/models/", "", trimws(model))

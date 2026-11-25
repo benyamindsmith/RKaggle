@@ -7,16 +7,16 @@
 list_model_variations(model)
 }
 \arguments{
-\item{model}{\code{"owner/model"} or a \verb{https://www.kaggle.com/models/owner/model}
+\item{model}{`"owner/model"` or a `https://www.kaggle.com/models/owner/model`
 link.}
 }
 \value{
-A data frame with columns \code{framework}, \code{variation}, \code{version}
-(latest version number) and \code{handle}.
+A data frame with columns `framework`, `variation`, `version`
+  (latest version number) and `handle`.
 }
 \description{
 Lists every framework/variation of a public Kaggle model, to help find the
-handle to pass to \code{\link[=load_model]{load_model()}}.
+handle to pass to [load_model()].
 }
 \examples{
 \dontrun{
@@ -25,5 +25,5 @@ kaggle_variations("qwen-lm/qwen2.5")
 
 }
 \seealso{
-\code{\link[=load_model]{load_model()}}
+[load_model()]
 }

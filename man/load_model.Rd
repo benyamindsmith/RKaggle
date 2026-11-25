@@ -12,32 +12,30 @@ load_model(
 }
 \arguments{
 \item{url}{Where the model lives. Any of:
-\itemize{
-\item a Kaggle handle: \code{"owner/model/framework/variation"} (latest version)
-or \code{"owner/model/framework/variation/version"};
-\item a Kaggle web link, e.g.
-\verb{https://www.kaggle.com/models/keras/densenet/keras/densenet_121_imagenet/3};
-\item a Kaggle API link, e.g.
-\verb{https://www.kaggle.com/api/v1/models/.../3/download};
-\item a TF Hub link, e.g.
-\verb{https://tfhub.dev/google/tf2-preview/mobilenet_v2/classification/2};
-\item any direct URL to an archive (\code{.tar.gz}, \code{.tgz}, \code{.tar}, \code{.zip}) or to
-a single model file.
-}}
+* a Kaggle handle: `"owner/model/framework/variation"` (latest version)
+  or `"owner/model/framework/variation/version"`;
+* a Kaggle web link, e.g.
+  `https://www.kaggle.com/models/keras/densenet/keras/densenet_121_imagenet/3`;
+* a Kaggle API link, e.g.
+  `https://www.kaggle.com/api/v1/models/.../3/download`;
+* a TF Hub link, e.g.
+  `https://tfhub.dev/google/tf2-preview/mobilenet_v2/classification/2`;
+* any direct URL to an archive (`.tar.gz`, `.tgz`, `.tar`, `.zip`) or to
+  a single model file.}
 
-\item{model_type}{One of \code{"auto"} (detect from the downloaded files),
-\code{"keras"}, \code{"torch_script"}, \code{"xgboost"} or \code{"gguf"}.}
+\item{model_type}{One of `"auto"` (detect from the downloaded files),
+`"keras"`, `"torch_script"`, `"xgboost"` or `"gguf"`.}
 
 \item{cache_dir}{Directory where downloads are unpacked and reused on later
 calls. Defaults to this package's user cache directory (see
-\code{\link[tools:userdir]{tools::R_user_dir()}}). Use \code{NULL} to download into a fresh temporary
+[tools::R_user_dir()]). Use `NULL` to download into a fresh temporary
 directory every time.}
 }
 \value{
-A function. For most models it is \verb{function(input_data)} and
-returns predictions as R objects. For language models it is
-\verb{function(prompt, max_length, sampler, strip_prompt, ...)} and returns a
-character vector of generated text.
+A function. For most models it is `function(input_data)` and
+  returns predictions as R objects. For language models it is
+  `function(prompt, max_length, sampler, strip_prompt, ...)` and returns a
+  character vector of generated text.
 }
 \description{
 Downloads a model from Kaggle, TF Hub or any direct URL, caches it on disk,
@@ -51,13 +49,11 @@ signing in to Kaggle and accepting the model's terms.
 \section{Optional dependencies}{
 
 Only the packages for the model types you use need to be installed:
-\itemize{
-\item Keras / KerasHub: \code{keras3} and \code{reticulate}
-\item TensorFlow SavedModel / TF Hub: \code{tensorflow}
-\item TorchScript: \code{torch} (then run \code{torch::install_torch()} once)
-\item XGBoost: \code{xgboost}
-\item GGUF language models: \code{localLLM} (llama.cpp; no Python needed)
-}
+* Keras / KerasHub: `keras3` and `reticulate`
+* TensorFlow SavedModel / TF Hub: `tensorflow`
+* TorchScript: `torch` (then run `torch::install_torch()` once)
+* XGBoost: `xgboost`
+* GGUF language models: `localLLM` (llama.cpp; no Python needed)
 }
 
 \examples{
@@ -110,5 +106,5 @@ generate("My favourite R package is", max_length = 30, strip_prompt = TRUE)
 
 }
 \seealso{
-\code{\link[=list_model_variations]{list_model_variations()}} to find the handle of a Kaggle model.
+[list_model_variations()] to find the handle of a Kaggle model.
 }
