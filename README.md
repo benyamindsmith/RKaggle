@@ -63,6 +63,8 @@ generate("The R programming language is", max_length = 40, sampler = "greedy")
 
 ## Present Scope
 
+### Downloading Datasets
+
 `RKaggle` presently only supports the download and loading of the following file formats: 
 
 - `.csv`
@@ -75,6 +77,8 @@ generate("The R programming language is", max_length = 40, sampler = "greedy")
 - `.shp`
 - `.geojson`
 - `.feather`
+
+### Downloading Models 
 
 For downloading models, the scope is yet to be determined :) (please open an issue/pr if you run into any problems or want to share an improvement)
 
