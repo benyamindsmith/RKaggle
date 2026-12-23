@@ -116,6 +116,337 @@
   
 }
 
+#' List supported data files in a directory
+#'
+#' @param dir Directory to scan.
+#' @param recursive Also scan subdirectories?
+#' @return Full paths of supported files; errors if none are found.
+#' @keywords internal
+#' @noRd
+.data_files_in <- function(dir, recursive = FALSE) {
+  data_files <- list.files(
+    dir,
+    pattern = "\\.(csv|tsv|xls|xlsx|json|rds|parquet|ods|shp|geojson|feather)$",
+    ignore.case = TRUE,
+    full.names = TRUE,
+    recursive = recursive
+  )
+  if (length(data_files) == 0) {
+    stop("No supported data files found in the unzipped contents.", call. = FALSE)
+  }
+  data_files
+}
+
+#' Read a data file with the right reader for its extension
+#'
+#' @param file Path of the file to read.
+#' @return The parsed file, or `NULL` (with a warning) if unsupported.
+#' @keywords internal
+#' @noRd
+.read_data_file <- function(file) {
+  ext <- tolower(tools::file_ext(file))
+  if (ext == "csv") {
+    return(readr::read_csv(file))
+  } else if (ext == "tsv") {
+    return(readr::read_tsv(file))
+  } else if (ext %in% c("xls", "xlsx")) {
+    return(readxl::read_excel(file))
+  } else if (ext == "json") {
+    return(jsonlite::fromJSON(file))
+  } else if (ext == "rds") {
+    return(readRDS(file))
+  } else if (ext == "parquet") {
+    return(arrow::read_parquet(file))
+  } else if (ext == "ods") {
+    return(readODS::read_ods(file))
+  } else if (ext %in% c("shp", "geojson")) {
+    return(sf::read_sf(file))
+  } else if (ext == "feather") {
+    return(arrow::read_feather(file))
+  }
+  warning(paste("File type", ext, "is not supported."))
+  NULL
+}
+
+#' Safe unique names for data files
+#'
+#' @param data_files Character vector of file paths.
+#' @return Sanitised, unique names.
+#' @keywords internal
+#' @noRd
+.data_names <- function(data_files) {
+  clean_names <- tools::file_path_sans_ext(basename(data_files))
+  safe_names <- make.names(clean_names, unique = TRUE)
+  gsub("\\.", "_", safe_names)
+}
+
+#' Read every supported data file in a directory
+#'
+#' @param dir Directory to scan.
+#' @param recursive Also scan subdirectories?
+#' @return A single data frame if exactly one file is found, otherwise a named
+#'   list of data frames.
+#' @keywords internal
+#' @noRd
+.read_all_data_files <- function(dir, recursive = FALSE) {
+  data_files <- .data_files_in(dir, recursive)
+  datasets <- lapply(data_files, .read_data_file)
+  names(datasets) <- .data_names(data_files)
+  datasets <- datasets[!vapply(datasets, is.null, logical(1))]
+  if (length(datasets) == 1L) {
+    return(datasets[[1]])
+  }
+  datasets
+}
+
+#' Locate and read Kaggle API credentials from a token file
+#'
+#' Follows the official CLI's lookup: `kaggle.json` (or the newer
+#' `access_token_cache.json`) inside `KAGGLE_CONFIG_DIR` when set, otherwise
+#' `~/.kaggle/`.
+#'
+#' @return A list with `username` and `key`, or `NULL` when no file is found.
+#' @keywords internal
+#' @noRd
+.kaggle_homes <- function() {
+  homes <- unique(c(
+    Sys.getenv("KAGGLE_CONFIG_DIR"),
+    file.path(c(
+      path.expand("~"),
+      Sys.getenv("USERPROFILE"),
+      Sys.getenv("R_USER")
+    ), ".kaggle")
+  ))
+  homes[nzchar(homes)]
+}
+
+.read_kaggle_json <- function() {
+  homes <- .kaggle_homes()
+  paths <- c(
+    file.path(homes, "kaggle.json"),
+    file.path(homes, "access_token_cache.json")
+  )
+  paths <- paths[nzchar(paths) & file.exists(paths)]
+  if (length(paths) == 0) {
+    return(NULL)
+  }
+  creds <- tryCatch(
+    jsonlite::fromJSON(paths[[1]], simplifyVector = FALSE),
+    error = function(e) {
+      warning("Found ", paths[[1]], " but couldn't read it: ", conditionMessage(e))
+      NULL
+    }
+  )
+  if (!is.null(creds) && !is.null(creds$username) &&
+      (!is.null(creds$key) || !is.null(creds$access_token))) {
+    return(list(
+      username = creds$username,
+      key = creds$key %||% creds$access_token
+    ))
+  }
+  NULL
+}
+
+#' Locate and read the newer CLI's bearer token file (`~/.kaggle/access_token`)
+#'
+#' @return The token as a single string, or `NULL` when no file is found.
+#' @keywords internal
+#' @noRd
+.read_kaggle_access_token <- function() {
+  paths <- file.path(.kaggle_homes(), "access_token")
+  paths <- paths[file.exists(paths)]
+  if (length(paths) == 0) {
+    return(NULL)
+  }
+  token <- trimws(readLines(paths[[1]], warn = FALSE)[[1]])
+  if (nzchar(token)) token else NULL
+}
+
+#' Kaggle API credentials for authenticated endpoints
+#'
+#' Uses `KAGGLE_USERNAME`/`KAGGLE_KEY` when both are set, otherwise falls back
+#' to the CLI token files: `kaggle.json` (Basic auth) or the newer
+#' `~/.kaggle/access_token` (Bearer auth).
+#'
+#' @return An `httr` authentication config.
+#' @keywords internal
+#' @noRd
+.kaggle_auth <- function() {
+  user <- Sys.getenv("KAGGLE_USERNAME", "")
+  key <- Sys.getenv("KAGGLE_KEY", "")
+  if (!nzchar(user) || !nzchar(key)) {
+    creds <- .read_kaggle_json()
+    if (!is.null(creds)) {
+      if (!nzchar(user)) user <- creds$username
+      if (!nzchar(key)) key <- creds$key
+    }
+  }
+  if (nzchar(user) && nzchar(key)) {
+    return(httr::authenticate(user, key))
+  }
+  # Newer CLI (OAuth login) keeps a raw bearer token in ~/.kaggle/access_token.
+  token <- .read_kaggle_access_token()
+  if (!is.null(token)) {
+    return(httr::add_headers(Authorization = paste("Bearer", token)))
+  }
+  stop(
+    "Kaggle competition downloads need authentication. Create an API token at ",
+    "https://www.kaggle.com/settings, then either set the KAGGLE_USERNAME and ",
+    "KAGGLE_KEY environment variables, save kaggle.json in ~/.kaggle/, or log ",
+    "in with the newer Kaggle CLI so that ~/.kaggle/access_token exists.",
+    call. = FALSE
+  )
+}
+
+#' Turn a competition slug or link into its slug
+#'
+#' @param competition A competition slug ("titanic"), a kaggle.com competition
+#'   link or a path-like reference ("competitions/titanic").
+#' @return The competition slug.
+#' @keywords internal
+#' @noRd
+.competition_slug <- function(competition) {
+  stop_slug <- function(x) {
+    stop("Can't find a competition slug in '", x,
+         "'. Use the slug (e.g. \"titanic\") or a kaggle.com link.",
+         call. = FALSE
+    )
+  }
+  x <- trimws(competition)
+  parts <- strsplit(x, "/", fixed = TRUE)[[1]]
+  parts <- parts[nzchar(parts)]
+  
+  if (!grepl("://", x, fixed = TRUE)) {
+    idx <- match("competitions", tolower(parts))
+    if (!is.na(idx) && length(parts) >= idx + 1L) {
+      return(parts[idx + 1L])
+    }
+    if (length(parts) == 1L) {
+      return(parts)
+    }
+    stop_slug(x)
+  }
+  
+  u <- httr::parse_url(x)
+  parts <- strsplit(u$path %||% "", "/")[[1]]
+  parts <- parts[nzchar(parts)]
+  idx <- match("competitions", tolower(parts))
+  if (grepl("(^|\\.)kaggle\\.com$", tolower(u$hostname %||% "")) &&
+      !is.na(idx) && length(parts) >= idx + 1L) {
+    return(parts[idx + 1L])
+  }
+  stop_slug(x)
+}
+
+#' Stop with a helpful message for failed competition requests
+#'
+#' @param resp An `httr` response.
+#' @param slug The competition slug, used in the error message.
+#' @return `resp`, invisibly, if the request succeeded.
+#' @keywords internal
+#' @noRd
+.stop_for_competition <- function(resp, slug) {
+  code <- httr::status_code(resp)
+  if (code %in% c(401, 403)) {
+    stop(
+      "Kaggle rejected the request for competition '", slug, "' (HTTP ", code,
+      "). You must be logged in, have joined the competition and accepted its ",
+      "rules: https://www.kaggle.com/competitions/", slug, "/rules. Also check ",
+      "that KAGGLE_USERNAME and KAGGLE_KEY are set correctly.",
+      call. = FALSE
+    )
+  }
+  if (code == 404) {
+    stop("Competition '", slug, "' was not found (HTTP 404). Check the slug or link.",
+         call. = FALSE
+    )
+  }
+  httr::stop_for_status(resp, task = paste("fetch competition", slug))
+  invisible(resp)
+}
+
+#' Download and extract a competition's data files
+#'
+#' Downloads the whole competition as a ZIP archive, or the named files
+#' individually, and extracts the result. A `.complete` marker file is written
+#' once extraction succeeds, so an interrupted download is never mistaken for a
+#' cached copy.
+#'
+#' @param slug Competition slug.
+#' @param files Optional file names to fetch individually (from
+#'   `list_competition_files()`).
+#' @param cache_dir Cache directory, or `NULL` for a temporary directory.
+#' @return The path of the directory holding the extracted files.
+#' @keywords internal
+#' @noRd
+.fetch_competition <- function(slug, files, cache_dir) {
+  key <- paste0("competition_", gsub("[^A-Za-z0-9._-]+", "_", slug))
+  if (!is.null(files)) {
+    key <- paste0(
+      key, "_",
+      paste(gsub("[^A-Za-z0-9._-]+", "_", sort(files)), collapse = "_")
+    )
+  }
+  target <- if (is.null(cache_dir)) {
+    tempfile("competition_")
+  } else {
+    file.path(cache_dir, key)
+  }
+  done_flag <- file.path(target, ".complete")
+  if (file.exists(done_flag)) {
+    message("--> Using cached copy in ", target)
+    return(target)
+  }
+  
+  unlink(target, recursive = TRUE)
+  dir.create(target, recursive = TRUE)
+  
+  .check_html <- function(resp, what) {
+    ctype <- httr::headers(resp)[["content-type"]]
+    if (!is.null(ctype) && grepl("text/html", ctype, fixed = TRUE)) {
+      stop("The server returned a web page instead of data for ", what,
+           ". Log in at kaggle.com, accept the competition's rules and try again.",
+           call. = FALSE
+      )
+    }
+  }
+  
+  if (is.null(files)) {
+    url <- sprintf("%s/competitions/data/download-all/%s", .kaggle_api, slug)
+    message("--> Downloading ", url)
+    archive <- tempfile("download_")
+    on.exit(unlink(archive), add = TRUE)
+    resp <- httr::GET(
+      url,
+      .kaggle_auth(),
+      httr::write_disk(archive, overwrite = TRUE),
+      if (interactive()) httr::progress()
+    )
+    .stop_for_competition(resp, slug)
+    .check_html(resp, "competition '", slug, "'")
+    .extract_download(archive, target, resp)
+  } else {
+    for (file in files) {
+      url <- sprintf(
+        "%s/competitions/data/download/%s/%s",
+        .kaggle_api, slug, utils::URLencode(file)
+      )
+      message("--> Downloading ", url)
+      resp <- httr::GET(
+        url,
+        .kaggle_auth(),
+        httr::write_disk(file.path(target, basename(file)), overwrite = TRUE),
+        if (interactive()) httr::progress()
+      )
+      .stop_for_competition(resp, slug)
+      .check_html(resp, "file '", file, "'")
+    }
+  }
+  
+  file.create(done_flag)
+  target
+}
+
 #' Download a model and extract it into the cache
 #'
 #' A `.complete` marker file is written once extraction succeeds, so an
