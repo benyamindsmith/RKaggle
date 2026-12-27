@@ -411,8 +411,7 @@
     }
   }
   
-  if (is.null(files)) {
-    url <- sprintf("%s/competitions/data/download-all/%s", .kaggle_api, slug)
+  .fetch_zip <- function(url) {
     message("--> Downloading ", url)
     archive <- tempfile("download_")
     on.exit(unlink(archive), add = TRUE)
@@ -425,7 +424,12 @@
     .stop_for_competition(resp, slug)
     .check_html(resp, paste0("competition '", slug, "'"))
     .extract_download(archive, target, resp)
+  }
+  
+  if (is.null(files)) {
+    .fetch_zip(sprintf("%s/competitions/data/download-all/%s", .kaggle_api, slug))
   } else {
+    missing_file <- FALSE
     for (file in files) {
       url <- sprintf(
         "%s/competitions/data/download/%s/%s",
@@ -438,8 +442,27 @@
         httr::write_disk(file.path(target, basename(file)), overwrite = TRUE),
         if (interactive()) httr::progress()
       )
+      if (httr::status_code(resp) == 404L) {
+        missing_file <- TRUE
+        break
+      }
       .stop_for_competition(resp, slug)
       .check_html(resp, paste0("file '", file, "'"))
+    }
+    if (missing_file) {
+      # Kaggle has retired the per-file endpoint: fall back to the full
+      # archive, then keep only the requested files.
+      message("--> Per-file download unavailable (HTTP 404); ",
+              "downloading the full competition archive instead and ",
+              "extracting only the requested file(s).")
+      unlink(target, recursive = TRUE)
+      dir.create(target, recursive = TRUE)
+      .fetch_zip(sprintf("%s/competitions/data/download-all/%s", .kaggle_api, slug))
+      keep <- basename(files)
+      extracted <- list.files(target, recursive = TRUE, full.names = TRUE, no.. = TRUE)
+      for (f in extracted) {
+        if (!basename(f) %in% keep) unlink(f, recursive = TRUE, force = TRUE)
+      }
     }
   }
   
