@@ -423,7 +423,7 @@
       if (interactive()) httr::progress()
     )
     .stop_for_competition(resp, slug)
-    .check_html(resp, "competition '", slug, "'")
+    .check_html(resp, paste0("competition '", slug, "'"))
     .extract_download(archive, target, resp)
   } else {
     for (file in files) {
@@ -439,7 +439,7 @@
         if (interactive()) httr::progress()
       )
       .stop_for_competition(resp, slug)
-      .check_html(resp, "file '", file, "'")
+      .check_html(resp, paste0("file '", file, "'"))
     }
   }
   

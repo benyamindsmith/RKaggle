@@ -144,8 +144,22 @@ list_competition_files <- function(competition) {
     resp, as = "parsed", type = "application/json", simplifyVector = FALSE
   )
   entries <- content$fileList %||% content
-  if (is.null(entries) || length(entries) == 0L) {
-    stop("No files are listed for competition '", slug, "'.", call. = FALSE)
+  
+  # Kaggle can answer with a message-shaped JSON body (e.g. rules not yet
+  # accepted), so validate the shape and surface its own text rather than
+  # crashing on $-access later.
+  msg <- content$message %||% content$detail %||% content$error
+  if (is.null(msg) && length(entries) > 0L && is.atomic(entries[[1]])) {
+    msg <- entries[[1]]
+  }
+  if (is.null(entries) || length(entries) == 0L || !is.list(entries[[1]])) {
+    stop(
+      "No files are listed for competition '", slug, "'",
+      if (!is.null(msg)) paste0(" (Kaggle says: ", msg, ")"),
+      ". If this is a rules or membership issue, accept the competition's ",
+      "rules at https://www.kaggle.com/competitions/", slug, "/rules.",
+      call. = FALSE
+    )
   }
   
   data.frame(
