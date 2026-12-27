@@ -13,6 +13,8 @@ Kaggle **competitions** support for `RKaggle`, modeled on [`get_dataset()`](R/ge
 | `get_competition(competition, files = NULL, path = NULL, cache_dir = NULL)` | Download (whole archive or selected files) and read a competition's data. Returns a single data frame if there is exactly one supported file, otherwise a named list of data frames. |
 | `list_competition_files(competition)` | List a competition's files. Returns a data frame: `file`, `size_bytes`, `size`, `creation_date`. |
 
+> Note (current Kaggle API): the `size` column is always `NA` — Kaggle no longer sends a human-readable size — and `get_competition(files = ...)` may download the full competition archive first and extract just the requested file(s), because Kaggle has retired the per-file download endpoint.
+
 Both accept either a **slug** (`"nfl-big-data-bowl-2027"`) or a **kaggle.com link**
 (`"https://www.kaggle.com/competitions/nfl-big-data-bowl-2027"`). Slugs must be **quoted** —
 unquoted `nfl-big-data-bowl-2027` is parsed by R as subtraction.
