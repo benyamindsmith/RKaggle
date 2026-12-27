@@ -11,9 +11,10 @@ list_competition_files(competition)
 Kaggle (e.g. "nfl-big-data-bowl-2027") or a kaggle.com link.}
 }
 \value{
-A data frame with columns \code{file} (the file name, as needed by
-\code{get_competition(files = ...)}), \code{size_bytes}, \code{size} (a
-human-readable size) and \code{creation_date} when Kaggle reports it.
+A data frame with columns \code{file} (the file name, without the
+competition prefix, as needed by \code{get_competition(files = ...)}),
+\code{size_bytes}, \code{size} (kept for compatibility; \code{NA} with the
+current API) and \code{creation_date}.
 }
 \description{
 This function lists the files available for a Kaggle competition, returning a
@@ -22,10 +23,10 @@ competition's files, because the per-competition file listing is kept more up
 to date than the global competition metadata. Authentication is required.
 }
 \details{
-Sends a GET request to Kaggle's \code{competitions/data/list}
-endpoint, authenticated with the \code{KAGGLE_USERNAME} and
-\code{KAGGLE_KEY} environment variables or your Kaggle token file
-(\code{kaggle.json} or \code{access_token_cache.json}).
+Sends GET requests to Kaggle's \code{competitions/data/list}
+endpoint (following its \code{nextPageToken} pagination), authenticated
+with the \code{KAGGLE_USERNAME} and \code{KAGGLE_KEY} environment
+variables or your Kaggle token file.
 }
 \examples{
 \donttest{
