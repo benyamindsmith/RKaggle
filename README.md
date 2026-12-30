@@ -2,10 +2,11 @@
 
 [![](https://www.r-pkg.org/badges/version/RKaggle?color=green)](https://cran.r-project.org/package=RKaggle) 
 [![R-CMD-check](https://github.com/benyamindsmith/RKaggle/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/benyamindsmith/RKaggle/actions/workflows/R-CMD-check.yaml)
-An R package for downloading datasets and models from Kaggle into the R Console.
 [![downloads](https://cranlogs.r-pkg.org/badges/RKaggle)](https://shinyus.ipub.com/cranview/)
 [![total](https://cranlogs.r-pkg.org/badges/grand-total/RKaggle)](https://shinyus.ipub.com/cranview/)
  
+An R package for downloading datasets, models and competitions from Kaggle into the R Console.
+
 
 ## Installation
 
