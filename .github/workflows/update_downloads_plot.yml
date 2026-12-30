@@ -1,0 +1,33 @@
+name: Update CRAN Downloads Plot
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Runs daily at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-plot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install dependencies
+        run: Rscript -e 'install.packages(c("cranlogs", "ggplot2"))'
+
+      - name: Generate plot
+        run: Rscript .github/scripts/plot_downloads.R
+
+      - name: Commit updated plot
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add man/figures/cran-downloads.png
+          git diff --staged --quiet || git commit -m "Update CRAN downloads plot"
+          git push
