@@ -9,7 +9,7 @@ Authors@R: c(
   )
 Description: Download datasets, pre-trained models, and competition data from Kaggle <https://www.kaggle.com/> directly into your R environment. Streamlines data analysis workflows by automating downloads and file parsing across common formats so users can focus on modeling and insights rather than manual data handling. Designed for data scientists, researchers, and competitors integrating Kaggle resources into their R projects.
 License: MIT + file LICENSE
-URL: https://github.com/benyamindsmith/RKaggle
+URL: https://github.com/benyamindsmith/RKaggle, https://benyamindsmith.github.io/RKaggle/
 BugReports: https://github.com/benyamindsmith/RKaggle/issues
 Encoding: UTF-8
 LazyData: true
