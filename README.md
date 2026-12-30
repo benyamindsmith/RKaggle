@@ -72,20 +72,42 @@ Credentials are detected automatically if you use the official Kaggle CLI (`~/.k
 library(RKaggle)
 
 # Download and read a competition by slug or URL
-bdb <- get_competition("nfl-big-data-bowl-2027")
-names(bdb)    # file names (without extension)
-bdb$train     # access individual tables
+titanic <- get_competition("titanic")
+titanic$train     # access individual tables
+> titanic$train     # access individual tables
+# A tibble: 891 × 12
+   PassengerId Survived Pclass Name            Sex     Age SibSp Parch Ticket  Fare Cabin Embarked
+         <dbl>    <dbl>  <dbl> <chr>           <chr> <dbl> <dbl> <dbl> <chr>  <dbl> <chr> <chr>   
+ 1           1        0      3 Braund, Mr. Ow… male     22     1     0 A/5 2…  7.25 NA    S       
+ 2           2        1      1 Cumings, Mrs. … fema…    38     1     0 PC 17… 71.3  C85   C       
+ 3           3        1      3 Heikkinen, Mis… fema…    26     0     0 STON/…  7.92 NA    S       
+ 4           4        1      1 Futrelle, Mrs.… fema…    35     1     0 113803 53.1  C123  S       
+ 5           5        0      3 Allen, Mr. Wil… male     35     0     0 373450  8.05 NA    S       
+ 6           6        0      3 Moran, Mr. Jam… male     NA     0     0 330877  8.46 NA    Q       
+ 7           7        0      1 McCarthy, Mr. … male     54     0     0 17463  51.9  E46   S       
+ 8           8        0      3 Palsson, Maste… male      2     3     1 349909 21.1  NA    S       
+ 9           9        1      3 Johnson, Mrs. … fema…    27     0     2 347742 11.1  NA    S       
+10          10        1      2 Nasser, Mrs. N… fema…    14     1     0 237736 30.1  NA    C       
+# ℹ 881 more rows
+# ℹ Use `print(n = ...)` to see more rows
 
-# List available files first, then download only a subset
-files <- list_competition_files("nfl-big-data-bowl-2027")
-bdb_sub <- get_competition("nfl-big-data-bowl-2027", files = c("train.csv", "test.csv"))
+> titanic$test
 
-# Save extracted files locally and cache downloads across sessions
-bdb <- get_competition(
-  "nfl-big-data-bowl-2027",
-  path = "./bdb",
-  cache_dir = "C:/kaggle-cache"
-)
+# A tibble: 418 × 11
+   PassengerId Pclass Name                     Sex     Age SibSp Parch Ticket  Fare Cabin Embarked
+         <dbl>  <dbl> <chr>                    <chr> <dbl> <dbl> <dbl> <chr>  <dbl> <chr> <chr>   
+ 1         892      3 Kelly, Mr. James         male   34.5     0     0 330911  7.83 NA    Q       
+ 2         893      3 Wilkes, Mrs. James (Ell… fema…  47       1     0 363272  7    NA    S       
+ 3         894      2 Myles, Mr. Thomas Franc… male   62       0     0 240276  9.69 NA    Q       
+ 4         895      3 Wirz, Mr. Albert         male   27       0     0 315154  8.66 NA    S       
+ 5         896      3 Hirvonen, Mrs. Alexande… fema…  22       1     1 31012… 12.3  NA    S       
+ 6         897      3 Svensson, Mr. Johan Cer… male   14       0     0 7538    9.22 NA    S       
+ 7         898      3 Connolly, Miss. Kate     fema…  30       0     0 330972  7.63 NA    Q       
+ 8         899      2 Caldwell, Mr. Albert Fr… male   26       1     1 248738 29    NA    S       
+ 9         900      3 Abrahim, Mrs. Joseph (S… fema…  18       0     0 2657    7.23 NA    C       
+10         901      3 Davies, Mr. John Samuel  male   21       2     0 A/4 4… 24.2  NA    S       
+# ℹ 408 more rows
+# ℹ Use `print(n = ...)` to see more rows
 
 ```
 

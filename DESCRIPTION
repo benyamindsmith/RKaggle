@@ -1,5 +1,5 @@
 Package: RKaggle
-Title: 'Kaggle' Dataset Downloader 'API'
+Title: Download 'Kaggle' Datasets, Models, and Competition Data
 Version: 0.2.0
 Authors@R: c(
     person("Benjamin", "Smith", , "benyamin.smith@mail.utoronto.ca", role = c("aut", "cre"),
