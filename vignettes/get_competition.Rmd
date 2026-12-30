@@ -1,4 +1,20 @@
-# `get_competition` — Usage & Implementation Notes
+---
+title: "get_competition — Usage & Implementation"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{get_competition — Usage & Implementation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+  #set to false to run the code in the vignette, which would otherwise require a Kaggle API key and internet access.
+)
+```
 
 Kaggle **competitions** support for `RKaggle`, modeled on [`get_dataset()`](R/get_dataset.R) but using the competition API subset, which works completely differently from datasets (see [`issue.md`](issue.md)):
 
