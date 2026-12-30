@@ -91,57 +91,6 @@ get_dataset <- function(dataset) {
   unzip_dir <- withr::local_tempdir()
   utils::unzip(temp_file, exdir = unzip_dir)
   
-  # List files of popular dataset types in the unzipped folder.
-  data_files <- list.files(
-    unzip_dir, 
-    pattern = "\\.(csv|tsv|xls|xlsx|json|rds|parquet|ods|shp|geojson|feather)$", 
-    ignore.case = TRUE, 
-    full.names = TRUE
-  )
-  
-  if (length(data_files) == 0) {
-    stop("No supported data files found in the unzipped contents.")
-  }
-  
-  # Helper function to read a file based on its extension
-  read_data_file <- function(file) {
-    ext <- tolower(tools::file_ext(file))
-    if (ext == "csv") {
-      return(readr::read_csv(file))
-    } else if (ext == "tsv") {
-      return(readr::read_tsv(file))
-    } else if (ext %in% c("xls","xlsx")) {
-      return(readxl::read_excel(file))
-    }else if (ext == "json") {
-      return(jsonlite::fromJSON(file))
-    } else if (ext == "rds") {
-      return(readRDS(file))
-    } else if (ext == "parquet") {
-      return(arrow::read_parquet(file))
-    } else if (ext == "ods") {
-      return(readODS::read_ods(file))
-    } else if (ext == "shp" | ext == "geojson"){
-      return(sf::read_sf(file))
-    } else if (ext == "feather"){
-      return(arrow::read_feather(file))
-    }else {
-      warning(paste("File type", ext, "is not supported."))
-      return(NULL)
-    }
-  }
-  
-  # Read each file into R using the appropriate function
-  datasets <- lapply(data_files, function(x) read_data_file(x))
-  # Create safe, unique names from the file names
-  clean_names <- tools::file_path_sans_ext(basename(data_files))
-  safe_names <- make.names(clean_names, unique = TRUE)
-  names(datasets) <- gsub("\\.", "_", safe_names)
-  
-  datasets <- datasets[!sapply(datasets, is.null)]
-  
-  # Return a single dataset if there's only one, or a list of datasets otherwise.
-  if (length(datasets) == 1) {
-    return(datasets[[1]])
-  }
-  return(datasets)
+  # Read every supported data file using the shared reader helpers in utils.R
+  .read_all_data_files(unzip_dir)
 }
