@@ -111,27 +111,11 @@ titanic$train     # access individual tables
 # ℹ Use `print(n = ...)` to see more rows
 
 ```
+## Download History
 
-## Present Scope
+![CRAN downloads](man/figures/cran-downloads.png)
 
-### Downloading Datasets
-
-`RKaggle` presently only supports the download and loading of the following file formats: 
-
-- `.csv`
-- `.tsv`
-- `.xlsx`
-- `.json`
-- `.rds`
-- `.parquet`
-- `.ods`
-- `.shp`
-- `.geojson`
-- `.feather`
-
-### Downloading Models 
-
-For downloading models, the scope is yet to be determined :) (please open an issue/pr if you run into any problems or want to share an improvement)
+*Daily and cumulative downloads from the Posit CRAN mirror, updated automatically via [`cranlogs`](https://github.com/r-hub/cranlogs).*
 
 ## Blogs
 
