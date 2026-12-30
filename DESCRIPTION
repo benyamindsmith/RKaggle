@@ -1,13 +1,13 @@
 Package: RKaggle
 Title: 'Kaggle' Dataset Downloader 'API'
-Version: 0.1.3
+Version: 0.2.0
 Authors@R: c(
     person("Benjamin", "Smith", , "benyamin.smith@mail.utoronto.ca", role = c("aut", "cre"),
            comment = c(ORCID = "0009-0007-2206-0177")),
     person("Michael", "Murdoch", role = "aut",
            comment = c(ORCID = "0009-0003-7601-1099"))
   )
-Description: Easily download datasets and models from Kaggle <https://www.kaggle.com/> directly into your R environment using 'RKaggle'. Streamline your data analysis workflows by importing datasets and models effortlessly to focus on insights rather than manual data handling. Perfect for data enthusiasts and professionals looking to integrate Kaggle datasets and pre-trained models into their R projects with minimal hassle.
+Description: Download datasets, pre-trained models, and competition data from Kaggle <https://www.kaggle.com/> directly into your R environment. Streamlines data analysis workflows by automating downloads and file parsing across common formats so users can focus on modeling and insights rather than manual data handling. Designed for data scientists, researchers, and competitors integrating Kaggle resources into their R projects.
 License: MIT + file LICENSE
 URL: https://github.com/benyamindsmith/RKaggle
 BugReports: https://github.com/benyamindsmith/RKaggle/issues

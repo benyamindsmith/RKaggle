@@ -12,9 +12,9 @@ Kaggle (e.g. "nfl-big-data-bowl-2027") or a kaggle.com link.}
 }
 \value{
 A data frame with columns \code{file} (the file name, without the
-competition prefix, as needed by \code{get_competition(files = ...)}),
-\code{size_bytes}, \code{size} (kept for compatibility; \code{NA} with the
-current API) and \code{creation_date}.
+  competition prefix, as needed by \code{get_competition(files = ...)}),
+  \code{size_bytes}, \code{size} (kept for compatibility; \code{NA} with the
+  current API) and \code{creation_date}.
 }
 \description{
 This function lists the files available for a Kaggle competition, returning a
@@ -24,12 +24,13 @@ to date than the global competition metadata. Authentication is required.
 }
 \details{
 Sends GET requests to Kaggle's \code{competitions/data/list}
-endpoint (following its \code{nextPageToken} pagination), authenticated
-with the \code{KAGGLE_USERNAME} and \code{KAGGLE_KEY} environment
-variables or your Kaggle token file.
+  endpoint (following its \code{nextPageToken} pagination), authenticated
+  with the \code{KAGGLE_USERNAME} and \code{KAGGLE_KEY} environment
+  variables or your Kaggle token file.
 }
 \examples{
 \donttest{
   list_competition_files("nfl-big-data-bowl-2027")
 }
+
 }

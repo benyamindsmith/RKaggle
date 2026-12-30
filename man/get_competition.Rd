@@ -24,8 +24,8 @@ removed when the R session ends.}
 }
 \value{
 A single dataframe if the competition contains exactly one
-supported file, otherwise a named list of dataframes corresponding to the
-files that were able to be read by \code{get_competition()}.
+  supported file, otherwise a named list of dataframes corresponding to the
+  files that were able to be read by \code{get_competition()}.
 }
 \description{
 This function retrieves a competition's data from Kaggle by downloading the
@@ -39,17 +39,17 @@ you must have joined the competition and accepted its rules.
 }
 \details{
 Authentication uses the \code{KAGGLE_USERNAME} and
-\code{KAGGLE_KEY} environment variables, or your Kaggle token file
-(\code{kaggle.json} or the newer \code{access_token_cache.json}, in
-\code{~/.kaggle/} or \code{KAGGLE_CONFIG_DIR})
-as used by the official Kaggle CLI — being logged in on the website alone
-is not enough for API calls. Create an API token at
-\url{https://www.kaggle.com/settings} if you don't have one. If Kaggle
-answers with HTTP 401/403, you are either not authenticated or you have
-not yet accepted the competition's rules. When no \code{files} are
-specified, the whole competition is downloaded as a single ZIP archive and
-extracted. The supported file formats and their readers are the same as
-for \code{get_dataset()}:
+  \code{KAGGLE_KEY} environment variables, or your Kaggle token file
+  (\code{kaggle.json} or the newer \code{access_token_cache.json}, in
+  \code{~/.kaggle/} or \code{KAGGLE_CONFIG_DIR})
+  as used by the official Kaggle CLI — being logged in on the website alone
+  is not enough for API calls. Create an API token at
+  \url{https://www.kaggle.com/settings} if you don't have one. If Kaggle
+  answers with HTTP 401/403, you are either not authenticated or you have
+  not yet accepted the competition's rules. When no \code{files} are
+  specified, the whole competition is downloaded as a single ZIP archive and
+  extracted. The supported file formats and their readers are the same as
+  for \code{get_dataset()}:
 \itemize{
   \item \code{readr::read_csv} for CSV files.
   \item \code{readr::read_tsv} for TSV files.

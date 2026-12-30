@@ -1,11 +1,11 @@
-Updated 12/27/2026
 # RKaggle <a href='https://github.com/benyamindsmith/RKaggle'><img src='https://github.com/benyamindsmith/RKaggle/raw/main/utils/png/hex_sticker.png' align="right" height="300" /></a>
 
 [![](https://www.r-pkg.org/badges/version/RKaggle?color=green)](https://cran.r-project.org/package=RKaggle) 
+[![R-CMD-check](https://github.com/benyamindsmith/RKaggle/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/benyamindsmith/RKaggle/actions/workflows/R-CMD-check.yaml)
+An R package for downloading datasets and models from Kaggle into the R Console.
 [![downloads](https://cranlogs.r-pkg.org/badges/RKaggle)](https://shinyus.ipub.com/cranview/)
 [![total](https://cranlogs.r-pkg.org/badges/grand-total/RKaggle)](https://shinyus.ipub.com/cranview/)
-
-An R package for downloading datasets and models from Kaggle into the R Console.
+ 
 
 ## Installation
 
@@ -60,6 +60,33 @@ generate <- load_model("keras/gpt2/keras/gpt2_base_en")
 # Greedy decoding: deterministic, same output every time
 generate("The R programming language is", max_length = 40, sampler = "greedy")
 [1] "The R programming language is a very powerful programming language that can be used to create complex programs.\n\nThe R programming language is a very powerful programming language that can be used to create complex programs."
+```
+
+### Downloading Competitions 
+
+Unlike datasets, Kaggle competitions require authentication and you must first join the competition and accept its rules on [kaggle.com](https://kaggle.com).
+
+Credentials are detected automatically if you use the official Kaggle CLI (`~/.kaggle/kaggle.json` or `~/.kaggle/access_token`), or you can set `KAGGLE_USERNAME` and `KAGGLE_KEY` in your `.Renviron` (via `usethis::edit_r_environ()`).
+
+```r
+library(RKaggle)
+
+# Download and read a competition by slug or URL
+bdb <- get_competition("nfl-big-data-bowl-2027")
+names(bdb)    # file names (without extension)
+bdb$train     # access individual tables
+
+# List available files first, then download only a subset
+files <- list_competition_files("nfl-big-data-bowl-2027")
+bdb_sub <- get_competition("nfl-big-data-bowl-2027", files = c("train.csv", "test.csv"))
+
+# Save extracted files locally and cache downloads across sessions
+bdb <- get_competition(
+  "nfl-big-data-bowl-2027",
+  path = "./bdb",
+  cache_dir = "C:/kaggle-cache"
+)
+
 ```
 
 ## Present Scope
