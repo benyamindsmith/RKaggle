@@ -10,16 +10,18 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/benyamindsmith/RKaggle/blob/main/DESCRIPTION)
+[`inst/CITATION`](https://github.com/benyamindsmith/RKaggle/blob/main/inst/CITATION)
 
 Smith B, Murdoch M (2026). *RKaggle: Download 'Kaggle' Datasets, Models,
-and Competition Data*. R package version 0.2.0,
-<https://github.com/benyamindsmith/RKaggle>.
+and Competition Data*.
+[doi:10.32614/CRAN.package.RKaggle](https://doi.org/10.32614/CRAN.package.RKaggle).
+R package version 0.2.0, <https://CRAN.R-project.org/package=RKaggle>.
 
     @Manual{,
       title = {RKaggle: Download 'Kaggle' Datasets, Models, and Competition Data},
       author = {Benjamin Smith and Michael Murdoch},
       year = {2026},
       note = {R package version 0.2.0},
-      url = {https://github.com/benyamindsmith/RKaggle},
+      url = {https://CRAN.R-project.org/package=RKaggle},
+      doi = {10.32614/CRAN.package.RKaggle},
     }
