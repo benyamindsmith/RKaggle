@@ -19,7 +19,7 @@
 #'   current API) and \code{creation_date}.
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' list_competition_files("nfl-big-data-bowl-2027")
 #' }
 #'

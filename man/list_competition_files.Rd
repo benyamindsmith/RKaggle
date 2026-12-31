@@ -29,7 +29,7 @@ Sends GET requests to Kaggle's \code{competitions/data/list}
   variables or your Kaggle token file.
 }
 \examples{
-\donttest{
+\dontrun{
 list_competition_files("nfl-big-data-bowl-2027")
 }
 

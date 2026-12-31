@@ -10,8 +10,8 @@
 #' @seealso [load_model()]
 #'
 #' @examples
-#' \dontrun{
-#' kaggle_variations("qwen-lm/qwen2.5")
+#' \donttest{
+#' list_model_variations("qwen-lm/qwen2.5")
 #' }
 #'
 #' @export

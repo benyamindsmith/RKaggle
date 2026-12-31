@@ -69,7 +69,7 @@ The function stops with an error if any of the following occur:
 }
 }
 \examples{
-\donttest{
+\dontrun{
 # Download and read a whole competition (requires authentication and
 # having accepted the competition's rules)
 bdb <- get_competition("nfl-big-data-bowl-2027")
