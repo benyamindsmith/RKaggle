@@ -8,7 +8,7 @@ disk, detects its format and returns an R function that runs it.
 ``` r
 load_model(
   url,
-  model_type = c("auto", "keras", "torch_script", "xgboost", "gguf"),
+  model_type = c("auto", "keras", "torch_script", "xgboost", "gguf", "transformers"),
   cache_dir = tools::R_user_dir(.pkg_name(), which = "cache")
 )
 ```
@@ -32,7 +32,7 @@ load_model(
 - model_type:
 
   One of \`"auto"\` (detect from the downloaded files), \`"keras"\`,
-  \`"torch_script"\`, \`"xgboost"\` or \`"gguf"\`.
+  \`"torch_script"\`, \`"xgboost"\`, \`"gguf"\` or \`"transformers"\`.
 
 - cache_dir:
 

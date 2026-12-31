@@ -172,6 +172,8 @@ A BibTeX entry for LaTeX users is
 
 ## All functions
 
+- [`clear_model_cache()`](https://benyamindsmith.github.io/RKaggle/reference/clear_model_cache.md)
+  : Delete cached downloads
 - [`get_competition()`](https://benyamindsmith.github.io/RKaggle/reference/get_competition.md)
   : Download and Read a Competition's Data from Kaggle
 - [`get_dataset()`](https://benyamindsmith.github.io/RKaggle/reference/get_dataset.md)
