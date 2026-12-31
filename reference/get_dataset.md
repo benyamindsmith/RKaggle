@@ -1,12 +1,13 @@
 # Download and Read a Dataset from Kaggle
 
 This function retrieves a dataset from Kaggle by downloading its
-metadata and associated ZIP file and then reads all supported files
-contained in its archive. Each supported file is loaded into appropriate
-function (see details for more information about this). The function
-returns a single data frame if there is only one file detected and an
-unnamed list of data frames otherwise. This function is only capable of
-pulling data from Kaggle Datasets and not competitions.
+metadata and associated ZIP file and reads all supported files contained
+in its archive. Each supported file is loaded with the appropriate
+function (see Details). The function returns a single data frame if
+there is only one file detected and a list of data frames otherwise.
+This function is only capable of pulling data from Kaggle Datasets and
+not competitions. To download data from competitions, see
+\[get_competition()\].
 
 ## Usage
 
@@ -23,9 +24,9 @@ get_dataset(dataset)
 
 ## Value
 
-An named list of dataframes corresponding to the files that were able to
-be read by `get_data()`. If only one file is able to be read, a
-individual dataframe is returned.
+A list of dataframes corresponding to the files that were able to be
+read by `get_data()`. If only one file is able to be read, a individual
+dataframe is returned.
 
 ## Details
 
@@ -58,7 +59,7 @@ then read using the appropriate function:
   for Parquet files.
 
 - [`readODS::read_ods`](https://docs.ropensci.org/readODS/reference/read_ods.html)
-  for ODS files
+  for ODS files.
 
 - [`sf::read_sf`](https://r-spatial.github.io/sf/reference/st_read.html)
   for SHP and GEOJSON files.
@@ -74,12 +75,16 @@ The function stops with an error if any of the following occur:
 
 - No supported data files are found in the unzipped contents.
 
+## See also
+
+\[get_competition()\], \[list_competition_files()\]
+
 ## Examples
 
 ``` r
 # \donttest{
-  # Download and read the "canadian-prime-ministers" dataset from Kaggle
-  canadian_prime_ministers <- get_dataset("benjaminsmith/canadian-prime-ministers")
+# csv
+canadian_prime_ministers <- get_dataset("benjaminsmith/canadian-prime-ministers")
 #> Rows: 29 Columns: 5
 #> ── Column specification ────────────────────────────────────────────────────────
 #> Delimiter: ","
@@ -87,33 +92,8 @@ The function stops with an error if any of the following occur:
 #> 
 #> ℹ Use `spec()` to retrieve the full column specification for this data.
 #> ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
-  canadian_prime_ministers
-#> # A tibble: 29 × 5
-#>    No.        Name                `Political Party`     `Term Start`  `Term End`
-#>    <chr>      <chr>               <chr>                 <chr>         <chr>     
-#>  1 1 (1 of 2) John A. Macdonald   Liberal-Conservative  1 July 1867   5 Novembe…
-#>  2 2          Alexander Mackenzie Liberal               7 November 1… 8 October…
-#>  3 1 (2 of 2) John A. Macdonald   Liberal-Conservative  17 October 1… 6 June 18…
-#>  4 3          John Abbott         Liberal-Conservative  16 June 1891  24 Novemb…
-#>  5 4          John Thompson       Liberal-Conservative  5 December 1… 12 Decemb…
-#>  6 5          Mackenzie Bowell    Conservative          21 December … 27 April …
-#>  7 6          Charles Tupper      Conservative          1 May 1896    8 July 18…
-#>  8 7          Wilfrid Laurier     Liberal               11 July 1896  10/6/1911 
-#>  9 8          Robert Borden       Government (Unionist) 10/10/1911    7/10/1920 
-#> 10 9 (1 of 2) Arthur Meighen      Conservative          7/10/1920     12/29/1921
-#> # ℹ 19 more rows
-  
-  # csv 
-  canadian_prime_ministers <- get_dataset("benjaminsmith/canadian-prime-ministers")
-#> Rows: 29 Columns: 5
-#> ── Column specification ────────────────────────────────────────────────────────
-#> Delimiter: ","
-#> chr (5): No., Name, Political Party, Term Start, Term End
-#> 
-#> ℹ Use `spec()` to retrieve the full column specification for this data.
-#> ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
-  # tsv 
-  arabic_twitter <- get_dataset("mksaad/arabic-sentiment-twitter-corpus")
+# tsv
+arabic_twitter <- get_dataset("mksaad/arabic-sentiment-twitter-corpus")
 #> Rows: 5430 Columns: 2
 #> ── Column specification ────────────────────────────────────────────────────────
 #> Delimiter: "\t"
@@ -142,12 +122,12 @@ The function stops with an error if any of the following occur:
 #> 
 #> ℹ Use `spec()` to retrieve the full column specification for this data.
 #> ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
-  # xlsx
-  hr_data <- get_dataset("kmldas/hr-employee-data-descriptive-analytics")
-  # json
-  iris_json <- get_dataset("rtatman/iris-dataset-json-version")
-  # rds
-  br_pop_2019<-get_dataset("ianfukushima/br-pop-2019")
+# xlsx
+hr_data <- get_dataset("kmldas/hr-employee-data-descriptive-analytics")
+# json
+iris_json <- get_dataset("rtatman/iris-dataset-json-version")
+# rds
+br_pop_2019 <- get_dataset("ianfukushima/br-pop-2019")
 #> Rows: 27 Columns: 2
 #> ── Column specification ────────────────────────────────────────────────────────
 #> Delimiter: ","
@@ -156,8 +136,8 @@ The function stops with an error if any of the following occur:
 #> 
 #> ℹ Use `spec()` to retrieve the full column specification for this data.
 #> ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
-  # parquet
-  iris_datasets<-get_dataset("gpreda/iris-dataset")
+# parquet
+iris_datasets <- get_dataset("gpreda/iris-dataset")
 #> Rows: 150 Columns: 6
 #> ── Column specification ────────────────────────────────────────────────────────
 #> Delimiter: ","
@@ -177,8 +157,8 @@ The function stops with an error if any of the following occur:
 #> 
 #> ℹ Use `spec()` to retrieve the full column specification for this data.
 #> ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
-  #ods
-  new_houses <- get_dataset("nm8883/new-houses-built-each-year-in-england")
+# ods
+new_houses <- get_dataset("nm8883/new-houses-built-each-year-in-england")
 #> New names:
 #> • `` -> `...2`
 #> • `` -> `...3`
@@ -197,12 +177,12 @@ The function stops with an error if any of the following occur:
 #> • `` -> `...16`
 #> • `` -> `...17`
 #> • `` -> `...18`
-  #shp
-  india_states <- get_dataset("dhruvanurag20/final-shp")
-  #geojson
-  montreal <- get_dataset("rinichristy/montreal-geojson")
-  #feather
-  ncaa <- get_dataset("corochann/ncaa-march-madness-2020-womens")
+# shp
+india_states <- get_dataset("dhruvanurag20/final-shp")
+# geojson
+montreal <- get_dataset("rinichristy/montreal-geojson")
+# feather
+ncaa <- get_dataset("corochann/ncaa-march-madness-2020-womens")
 #> Warning: 'arrow::read_feather' is deprecated.
 #> Use 'read_ipc_file' instead.
 #> See help("Deprecated")

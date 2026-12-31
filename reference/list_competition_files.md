@@ -37,7 +37,7 @@ token file.
 
 ``` r
 # \donttest{
-  list_competition_files("nfl-big-data-bowl-2027")
+list_competition_files("nfl-big-data-bowl-2027")
 #> Error: Kaggle competition downloads need authentication. Create an API token at https://www.kaggle.com/settings, then either set the KAGGLE_USERNAME and KAGGLE_KEY environment variables, save kaggle.json in ~/.kaggle/, or log in with the newer Kaggle CLI so that ~/.kaggle/access_token exists.
 # }
 ```
