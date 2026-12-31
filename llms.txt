@@ -148,6 +148,26 @@ The [TidyTuesday
 project](https://github.com/rfordatascience/tidytuesday) from where I
 based the code for this package on initially.
 
+## Cite `RKaggle`
+
+To cite `RKaggle` in publications use:
+
+      Smith B, Murdoch M (2026). _RKaggle: Download 'Kaggle' Datasets, Models, and Competition Data_.
+      doi:10.32614/CRAN.package.RKaggle <https://doi.org/10.32614/CRAN.package.RKaggle>, R package version
+      0.2.0, <https://CRAN.R-project.org/package=RKaggle>.
+
+A BibTeX entry for LaTeX users is
+
+      @Manual{
+        RKaggle_pkg,
+        title = {RKaggle: Download 'Kaggle' Datasets, Models, and Competition Data},
+        author = {Benjamin Smith and Michael Murdoch},
+        year = {2026},
+        note = {R package version 0.2.0},
+        url = {https://CRAN.R-project.org/package=RKaggle},
+        doi = {10.32614/CRAN.package.RKaggle},
+      }
+
 # Package index
 
 ## All functions
