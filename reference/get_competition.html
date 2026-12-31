@@ -128,24 +128,18 @@ removed when the R session ends.</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># Download and read a whole competition (requires authentication and</span></span></span>
 <span class="r-in"><span><span class="co"># having accepted the competition's rules)</span></span></span>
 <span class="r-in"><span><span class="va">bdb</span> <span class="op">&lt;-</span> <span class="fu">get_competition</span><span class="op">(</span><span class="st">"nfl-big-data-bowl-2027"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> --&gt; Downloading https://www.kaggle.com/api/v1/competitions/data/download-all/nfl-big-data-bowl-2027</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> Kaggle competition downloads need authentication. Create an API token at https://www.kaggle.com/settings, then either set the KAGGLE_USERNAME and KAGGLE_KEY environment variables, save kaggle.json in ~/.kaggle/, or log in with the newer Kaggle CLI so that ~/.kaggle/access_token exists.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Save the extracted files to a local folder</span></span></span>
 <span class="r-in"><span><span class="va">bdb</span> <span class="op">&lt;-</span> <span class="fu">get_competition</span><span class="op">(</span><span class="st">"nfl-big-data-bowl-2027"</span>, path <span class="op">=</span> <span class="st">"./bdb"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> --&gt; Downloading https://www.kaggle.com/api/v1/competitions/data/download-all/nfl-big-data-bowl-2027</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> Kaggle competition downloads need authentication. Create an API token at https://www.kaggle.com/settings, then either set the KAGGLE_USERNAME and KAGGLE_KEY environment variables, save kaggle.json in ~/.kaggle/, or log in with the newer Kaggle CLI so that ~/.kaggle/access_token exists.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Download only some of the files</span></span></span>
 <span class="r-in"><span><span class="va">file_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="list_competition_files.html">list_competition_files</a></span><span class="op">(</span><span class="st">"nfl-big-data-bowl-2027"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> Kaggle competition downloads need authentication. Create an API token at https://www.kaggle.com/settings, then either set the KAGGLE_USERNAME and KAGGLE_KEY environment variables, save kaggle.json in ~/.kaggle/, or log in with the newer Kaggle CLI so that ~/.kaggle/access_token exists.</span>
 <span class="r-in"><span><span class="va">bdb</span> <span class="op">&lt;-</span> <span class="fu">get_competition</span><span class="op">(</span><span class="st">"nfl-big-data-bowl-2027"</span>, files <span class="op">=</span> <span class="va">file_list</span><span class="op">$</span><span class="va">file</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'file_list' not found</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

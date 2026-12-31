@@ -99,22 +99,16 @@ The function stops with an error if any of the following occur:
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # \dontrun{
 # Download and read a whole competition (requires authentication and
 # having accepted the competition's rules)
 bdb <- get_competition("nfl-big-data-bowl-2027")
-#> --> Downloading https://www.kaggle.com/api/v1/competitions/data/download-all/nfl-big-data-bowl-2027
-#> Error: Kaggle competition downloads need authentication. Create an API token at https://www.kaggle.com/settings, then either set the KAGGLE_USERNAME and KAGGLE_KEY environment variables, save kaggle.json in ~/.kaggle/, or log in with the newer Kaggle CLI so that ~/.kaggle/access_token exists.
 
 # Save the extracted files to a local folder
 bdb <- get_competition("nfl-big-data-bowl-2027", path = "./bdb")
-#> --> Downloading https://www.kaggle.com/api/v1/competitions/data/download-all/nfl-big-data-bowl-2027
-#> Error: Kaggle competition downloads need authentication. Create an API token at https://www.kaggle.com/settings, then either set the KAGGLE_USERNAME and KAGGLE_KEY environment variables, save kaggle.json in ~/.kaggle/, or log in with the newer Kaggle CLI so that ~/.kaggle/access_token exists.
 
 # Download only some of the files
 file_list <- list_competition_files("nfl-big-data-bowl-2027")
-#> Error: Kaggle competition downloads need authentication. Create an API token at https://www.kaggle.com/settings, then either set the KAGGLE_USERNAME and KAGGLE_KEY environment variables, save kaggle.json in ~/.kaggle/, or log in with the newer Kaggle CLI so that ~/.kaggle/access_token exists.
 bdb <- get_competition("nfl-big-data-bowl-2027", files = file_list$file[1:2])
-#> Error: object 'file_list' not found
-# }
+} # }
 ```
