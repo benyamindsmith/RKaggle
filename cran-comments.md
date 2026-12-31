@@ -1,5 +1,12 @@
 ## R CMD check results
 
+### Version 0.2.0
+0 errors | 0 warnings | 0 notes
+
+* Load and Inspect pre-trained models with `load_model()` and `list_model_variations()`.
+* Load and inspect competition data with `get_competition()` and `list_competition_files()`. 
+* Created CITATION file. 
+
 ### Version 0.1.2
 0 errors | 0 warnings | 0 notes
 

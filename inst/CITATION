@@ -1,0 +1,9 @@
+bibentry(
+  bibtype = "Manual",
+  title   = paste0("RKaggle: ", meta$Title),
+  author  = eval(parse(text = meta$`Authors@R`)),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://CRAN.R-project.org/package=RKaggle",
+  doi     = "10.32614/CRAN.package.RKaggle"
+)

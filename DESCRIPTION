@@ -28,6 +28,13 @@ Suggests:
     tibble,
     conflicted,
     knitr,
-    rmarkdown
+    rmarkdown,
+    keras,
+    keras3,
+    localLLM,
+    reticulate,
+    tensorflow,
+    torch,
+    xgboost
 RoxygenNote: 7.3.3
 VignetteBuilder: knitr

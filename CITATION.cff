@@ -1,0 +1,440 @@
+# ------------------------------------------------
+# CITATION.cff file created with {cffr} R package
+# See also: https://docs.ropensci.org/cffr/
+# ------------------------------------------------
+ 
+cff-version: 1.2.0
+message: 'To cite package "RKaggle" in publications use:'
+type: software
+license: MIT
+title: 'RKaggle: Download ''Kaggle'' Datasets, Models, and Competition Data'
+version: 0.2.0
+doi: 10.32614/CRAN.package.RKaggle
+identifiers:
+- type: doi
+  value: 10.32614/CRAN.package.RKaggle
+abstract: Download datasets, pre-trained models, and competition data from Kaggle
+  <https://www.kaggle.com/> directly into your R environment. Streamlines data analysis
+  workflows by automating downloads and file parsing across common formats so users
+  can focus on modeling and insights rather than manual data handling. Designed for
+  data scientists, researchers, and competitors integrating Kaggle resources into
+  their R projects.
+authors:
+- family-names: Smith
+  given-names: Benjamin
+  email: benyamin.smith@mail.utoronto.ca
+  orcid: https://orcid.org/0009-0007-2206-0177
+- family-names: Murdoch
+  given-names: Michael
+  orcid: https://orcid.org/0009-0003-7601-1099
+preferred-citation:
+  type: manual
+  title: 'RKaggle: Download ''Kaggle'' Datasets, Models, and Competition Data'
+  authors:
+  - family-names: Smith
+    given-names: Benjamin
+    email: benyamin.smith@mail.utoronto.ca
+    orcid: https://orcid.org/0009-0007-2206-0177
+  - family-names: Murdoch
+    given-names: Michael
+    orcid: https://orcid.org/0009-0003-7601-1099
+  year: '2026'
+  notes: R package version 0.2.0
+  url: https://CRAN.R-project.org/package=RKaggle
+  doi: 10.32614/CRAN.package.RKaggle
+repository: https://CRAN.R-project.org/package=RKaggle
+repository-code: https://github.com/benyamindsmith/RKaggle
+url: https://benyamindsmith.github.io/RKaggle/
+contact:
+- family-names: Smith
+  given-names: Benjamin
+  email: benyamin.smith@mail.utoronto.ca
+  orcid: https://orcid.org/0009-0007-2206-0177
+references:
+- type: software
+  title: 'httr: Tools for Working with URLs and HTTP'
+  notes: Imports
+  url: https://httr.r-lib.org/
+  repository: https://CRAN.R-project.org/package=httr
+  authors:
+  - family-names: Wickham
+    given-names: Hadley
+    email: hadley@posit.co
+  year: '2023'
+  doi: 10.32614/CRAN.package.httr
+- type: software
+  title: 'readr: Read Rectangular Text Data'
+  notes: Imports
+  url: https://readr.tidyverse.org
+  repository: https://CRAN.R-project.org/package=readr
+  authors:
+  - family-names: Wickham
+    given-names: Hadley
+    email: hadley@posit.co
+  - family-names: Hester
+    given-names: Jim
+  - family-names: Bryan
+    given-names: Jennifer
+    email: jenny@posit.co
+    orcid: https://orcid.org/0000-0002-6983-2759
+  year: '2024'
+  doi: 10.32614/CRAN.package.readr
+- type: software
+  title: 'withr: Run Code ''With'' Temporarily Modified Global State'
+  notes: Imports
+  url: https://withr.r-lib.org
+  repository: https://CRAN.R-project.org/package=withr
+  authors:
+  - family-names: Hester
+    given-names: Jim
+  - family-names: Henry
+    given-names: Lionel
+    email: lionel@posit.co
+  - family-names: Müller
+    given-names: Kirill
+    email: krlmlr+r@mailbox.org
+  - family-names: Ushey
+    given-names: Kevin
+    email: kevinushey@gmail.com
+  - family-names: Wickham
+    given-names: Hadley
+    email: hadley@posit.co
+  - family-names: Chang
+    given-names: Winston
+  year: '2026'
+  doi: 10.32614/CRAN.package.withr
+- type: software
+  title: 'jsonlite: A Simple and Robust JSON Parser and Generator for R'
+  notes: Imports
+  url: https://jeroen.r-universe.dev/jsonlite
+  repository: https://CRAN.R-project.org/package=jsonlite
+  authors:
+  - family-names: Ooms
+    given-names: Jeroen
+    email: jeroenooms@gmail.com
+    orcid: https://orcid.org/0000-0002-4035-0289
+  year: '2026'
+  doi: 10.32614/CRAN.package.jsonlite
+- type: software
+  title: 'arrow: Integration to ''Apache'' ''Arrow'''
+  notes: Imports
+  url: https://github.com/apache/arrow/
+  repository: https://CRAN.R-project.org/package=arrow
+  authors:
+  - family-names: Richardson
+    given-names: Neal
+    email: neal.p.richardson@gmail.com
+  - family-names: Cook
+    given-names: Ian
+    email: ianmcook@gmail.com
+  - family-names: Crane
+    given-names: Nic
+    email: thisisnic@gmail.com
+  - family-names: Dunnington
+    given-names: Dewey
+    email: dewey@fishandwhistle.net
+    orcid: https://orcid.org/0000-0002-9415-4582
+  - family-names: François
+    given-names: Romain
+    orcid: https://orcid.org/0000-0002-2444-4226
+  - family-names: Keane
+    given-names: Jonathan
+    email: jkeane@gmail.com
+  - family-names: Moldovan-Grünfeld
+    given-names: Dragoș
+    email: dragos.mold@gmail.com
+  - family-names: Ooms
+    given-names: Jeroen
+    email: jeroen@berkeley.edu
+  - family-names: Wujciak-Jens
+    given-names: Jacob
+    email: jacob@wujciak.de
+  - name: Apache Arrow
+    email: dev@arrow.apache.org
+  year: '2025'
+  doi: 10.32614/CRAN.package.arrow
+- type: software
+  title: 'readODS: Read and Write ODS Files'
+  notes: Imports
+  url: https://docs.ropensci.org/readODS/
+  repository: https://CRAN.R-project.org/package=readODS
+  authors:
+  - family-names: Schutten
+    given-names: Gerrit-Jan
+    email: phonixor@gmail.com
+  - family-names: Chan
+    given-names: Chung-hong
+    email: chainsawtiney@gmail.com
+    orcid: https://orcid.org/0000-0002-6232-7530
+  - family-names: Brohan
+    given-names: Peter
+    email: peter.brohan@gmail.com
+  - family-names: Steuer
+    given-names: Detlef
+    email: steuer@hsu-hh.de
+    orcid: https://orcid.org/0000-0003-2676-5290
+  - family-names: Leeper
+    given-names: Thomas J.
+    email: thosjleeper@gmail.com
+    orcid: https://orcid.org/0000-0003-4097-6326
+  year: '2025'
+  doi: 10.32614/CRAN.package.readODS
+- type: software
+  title: 'readxl: Read Excel Files'
+  notes: Imports
+  url: https://readxl.tidyverse.org
+  repository: https://CRAN.R-project.org/package=readxl
+  authors:
+  - family-names: Wickham
+    given-names: Hadley
+    email: hadley@posit.co
+    orcid: https://orcid.org/0000-0003-4757-117X
+  - family-names: Bryan
+    given-names: Jennifer
+    email: jenny@posit.co
+    orcid: https://orcid.org/0000-0002-6983-2759
+  year: '2023'
+  doi: 10.32614/CRAN.package.readxl
+- type: software
+  title: 'sf: Simple Features for R'
+  notes: Imports
+  url: https://r-spatial.github.io/sf/
+  repository: https://CRAN.R-project.org/package=sf
+  authors:
+  - family-names: Pebesma
+    given-names: Edzer
+    email: edzer.pebesma@uni-muenster.de
+    orcid: https://orcid.org/0000-0001-8049-7069
+  year: '2024'
+  doi: 10.32614/CRAN.package.sf
+- type: software
+  title: 'R: A Language and Environment for Statistical Computing'
+  notes: Depends
+  url: https://www.R-project.org/
+  authors:
+  - name: R Core Team
+  institution:
+    name: R Foundation for Statistical Computing
+    address: Vienna, Austria
+  year: '2024'
+  version: '>= 4.1.0'
+- type: software
+  title: 'tibble: Simple Data Frames'
+  notes: Suggests
+  url: https://tibble.tidyverse.org/
+  repository: https://CRAN.R-project.org/package=tibble
+  authors:
+  - family-names: Müller
+    given-names: Kirill
+    email: kirill@cynkra.com
+    orcid: https://orcid.org/0000-0002-1416-3412
+  - family-names: Wickham
+    given-names: Hadley
+    email: hadley@rstudio.com
+  year: '2023'
+  doi: 10.32614/CRAN.package.tibble
+- type: software
+  title: 'conflicted: An Alternative Conflict Resolution Strategy'
+  notes: Suggests
+  url: https://conflicted.r-lib.org/
+  repository: https://CRAN.R-project.org/package=conflicted
+  authors:
+  - family-names: Wickham
+    given-names: Hadley
+    email: hadley@rstudio.com
+  year: '2023'
+  doi: 10.32614/CRAN.package.conflicted
+- type: software
+  title: 'knitr: A General-Purpose Package for Dynamic Report Generation in R'
+  notes: Suggests
+  url: https://yihui.org/knitr/
+  repository: https://CRAN.R-project.org/package=knitr
+  authors:
+  - family-names: Xie
+    given-names: Yihui
+    email: xie@yihui.name
+    orcid: https://orcid.org/0000-0003-0645-5666
+  year: '2024'
+  doi: 10.32614/CRAN.package.knitr
+- type: software
+  title: 'rmarkdown: Dynamic Documents for R'
+  notes: Suggests
+  url: https://pkgs.rstudio.com/rmarkdown/
+  repository: https://CRAN.R-project.org/package=rmarkdown
+  authors:
+  - family-names: Allaire
+    given-names: JJ
+    email: jj@posit.co
+  - family-names: Xie
+    given-names: Yihui
+    email: xie@yihui.name
+    orcid: https://orcid.org/0000-0003-0645-5666
+  - family-names: Dervieux
+    given-names: Christophe
+    email: cderv@posit.co
+    orcid: https://orcid.org/0000-0003-4474-2498
+  - family-names: McPherson
+    given-names: Jonathan
+    email: jonathan@posit.co
+  - family-names: Luraschi
+    given-names: Javier
+  - family-names: Ushey
+    given-names: Kevin
+    email: kevin@posit.co
+  - family-names: Atkins
+    given-names: Aron
+    email: aron@posit.co
+  - family-names: Wickham
+    given-names: Hadley
+    email: hadley@posit.co
+  - family-names: Cheng
+    given-names: Joe
+    email: joe@posit.co
+  - family-names: Chang
+    given-names: Winston
+    email: winston@posit.co
+  - family-names: Iannone
+    given-names: Richard
+    email: rich@posit.co
+    orcid: https://orcid.org/0000-0003-3925-190X
+  year: '2024'
+  doi: 10.32614/CRAN.package.rmarkdown
+- type: software
+  title: 'keras: R Interface to ''Keras'''
+  notes: Suggests
+  url: https://tensorflow.rstudio.com/
+  repository: https://CRAN.R-project.org/package=keras
+  authors:
+  - family-names: Allaire
+    given-names: JJ
+  - family-names: Chollet
+    given-names: François
+  year: '2024'
+  doi: 10.32614/CRAN.package.keras
+- type: software
+  title: 'keras3: R Interface to ''Keras'''
+  notes: Suggests
+  url: https://keras3.posit.co/
+  repository: https://CRAN.R-project.org/package=keras3
+  authors:
+  - family-names: Kalinowski
+    given-names: Tomasz
+    email: tomasz@posit.co
+  - family-names: Allaire
+    given-names: JJ
+  - family-names: Chollet
+    given-names: François
+  year: '2026'
+  doi: 10.32614/CRAN.package.keras3
+- type: software
+  title: 'localLLM: Running Local LLMs with ''llama.cpp'' Backend'
+  notes: Suggests
+  url: https://github.com/EddieYang211/localLLM
+  repository: https://CRAN.R-project.org/package=localLLM
+  authors:
+  - family-names: Yang
+    given-names: Eddie
+    orcid: https://orcid.org/0000-0002-3696-3226
+  - family-names: Xu
+    given-names: Yaosheng
+    email: xu2009@purdue.edu
+    orcid: https://orcid.org/0009-0006-8138-369X
+  year: '2026'
+  doi: 10.32614/CRAN.package.localLLM
+- type: software
+  title: 'reticulate: Interface to ''Python'''
+  notes: Suggests
+  url: https://rstudio.github.io/reticulate/
+  repository: https://CRAN.R-project.org/package=reticulate
+  authors:
+  - family-names: Ushey
+    given-names: Kevin
+    email: kevin@posit.co
+  - family-names: Allaire
+    given-names: JJ
+    email: jj@posit.co
+  - family-names: Tang
+    given-names: Yuan
+    email: terrytangyuan@gmail.com
+    orcid: https://orcid.org/0000-0001-5243-233X
+  year: '2026'
+  doi: 10.32614/CRAN.package.reticulate
+- type: software
+  title: 'tensorflow: R Interface to ''TensorFlow'''
+  notes: Suggests
+  url: https://github.com/rstudio/tensorflow
+  repository: https://CRAN.R-project.org/package=tensorflow
+  authors:
+  - family-names: Allaire
+    given-names: JJ
+  - family-names: Tang
+    given-names: Yuan
+    email: terrytangyuan@gmail.com
+    orcid: https://orcid.org/0000-0001-5243-233X
+  year: '2026'
+  doi: 10.32614/CRAN.package.tensorflow
+- type: software
+  title: 'torch: Tensors and Neural Networks with ''GPU'' Acceleration'
+  notes: Suggests
+  url: https://torch.mlverse.org/docs
+  repository: https://CRAN.R-project.org/package=torch
+  authors:
+  - family-names: Falbel
+    given-names: Daniel
+    email: daniel@rstudio.com
+  - family-names: Luraschi
+    given-names: Javier
+    email: jluraschi@gmail.com
+  year: '2026'
+  doi: 10.32614/CRAN.package.torch
+- type: software
+  title: 'xgboost: Extreme Gradient Boosting'
+  notes: Suggests
+  url: https://github.com/dmlc/xgboost
+  repository: https://CRAN.R-project.org/package=xgboost
+  authors:
+  - family-names: Chen
+    given-names: Tianqi
+    email: tianqi.tchen@gmail.com
+  - family-names: He
+    given-names: Tong
+    email: hetong007@gmail.com
+  - family-names: Benesty
+    given-names: Michael
+    email: michael@benesty.fr
+  - family-names: Khotilovich
+    given-names: Vadim
+    email: khotilovich@gmail.com
+  - family-names: Tang
+    given-names: Yuan
+    email: terrytangyuan@gmail.com
+    orcid: https://orcid.org/0000-0001-5243-233X
+  - family-names: Cho
+    given-names: Hyunsu
+    email: chohyu01@cs.washington.edu
+  - family-names: Chen
+    given-names: Kailong
+  - family-names: Mitchell
+    given-names: Rory
+  - family-names: Cano
+    given-names: Ignacio
+  - family-names: Zhou
+    given-names: Tianyi
+  - family-names: Li
+    given-names: Mu
+  - family-names: Xie
+    given-names: Junyuan
+  - family-names: Lin
+    given-names: Min
+  - family-names: Geng
+    given-names: Yifeng
+  - family-names: Li
+    given-names: Yutian
+  - family-names: Yuan
+    given-names: Jiaming
+    email: jm.yuan@outlook.com
+  - family-names: Cortes
+    given-names: David
+  year: '2026'
+  doi: 10.32614/CRAN.package.xgboost
+
