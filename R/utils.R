@@ -24,28 +24,28 @@
 #' @noRd
 .resolve_download <- function(x) {
   x <- trimws(x)
-  
+
   # Bare Kaggle handle
   if (!grepl("://", x, fixed = TRUE)) {
     return(.kaggle_handle_download(strsplit(x, "/")[[1]]))
   }
-  
+
   u <- httr::parse_url(x)
   host <- tolower(u$hostname %||% "")
   parts <- strsplit(u$path %||% "", "/")[[1]]
   parts <- parts[nzchar(parts)]
-  
+
   # Kaggle web page link: kaggle.com/models/owner/model/framework/variation[/version]
   if (grepl("(^|\\.)kaggle\\.com$", host) && length(parts) >= 5 && parts[1] == "models") {
     return(.kaggle_handle_download(parts[-1]))
   }
-  
+
   # TF Hub link: ask for the compressed SavedModel (tfhub.dev now redirects to Kaggle)
   if (grepl("(^|\\.)tfhub\\.dev$", host)) {
     u$query <- utils::modifyList(u$query %||% list(), list(`tf-hub-format` = "compressed"))
     return(list(url = httr::build_url(u), key = paste(c("tfhub", parts), collapse = "_")))
   }
-  
+
   # Kaggle API link or any other direct URL: use as-is
   list(url = x, key = paste(c(host, parts), collapse = "_"))
 }
@@ -60,7 +60,7 @@
 .kaggle_handle_download <- function(h) {
   if (!length(h) %in% c(4, 5)) {
     stop("A Kaggle model handle looks like 'owner/model/framework/variation[/version]'.",
-         call. = FALSE
+      call. = FALSE
     )
   }
   version <- if (length(h) == 5) h[5] else .kaggle_latest_version(h)
@@ -83,14 +83,14 @@
   meta <- .kaggle_model_meta(h[1], h[2])
   for (inst in meta$instances) {
     if (identical(tolower(inst$framework %||% ""), tolower(h[3])) &&
-        identical(inst$slug, h[4])) {
+      identical(inst$slug, h[4])) {
       message("--> Latest version of ", paste(h, collapse = "/"), " is ", inst$versionNumber)
       return(inst$versionNumber)
     }
   }
   stop("No variation '", h[3], "/", h[4], "' found for Kaggle model '",
-       h[1], "/", h[2], "'.",
-       call. = FALSE
+    h[1], "/", h[2], "'.",
+    call. = FALSE
   )
 }
 
@@ -105,15 +105,14 @@
   code <- httr::status_code(resp)
   if (code %in% c(401, 403)) {
     stop(what, " isn't publicly downloadable (HTTP ", code, "). Private and license-gated ",
-         "models need you to sign in to Kaggle and accept the model's terms.",
-         call. = FALSE
+      "models need you to sign in to Kaggle and accept the model's terms.",
+      call. = FALSE
     )
   }
   if (code == 404) {
     stop(what, " was not found (HTTP 404). Check the handle or URL.", call. = FALSE)
   }
   httr::stop_for_status(resp, task = paste("download", what))
-  
 }
 
 #' List supported data files in a directory
@@ -238,7 +237,7 @@
     }
   )
   if (!is.null(creds) && !is.null(creds$username) &&
-      (!is.null(creds$key) || !is.null(creds$access_token))) {
+    (!is.null(creds$key) || !is.null(creds$access_token))) {
     return(list(
       username = creds$username,
       key = creds$key %||% creds$access_token
@@ -308,14 +307,14 @@
 .competition_slug <- function(competition) {
   stop_slug <- function(x) {
     stop("Can't find a competition slug in '", x,
-         "'. Use the slug (e.g. \"titanic\") or a kaggle.com link.",
-         call. = FALSE
+      "'. Use the slug (e.g. \"titanic\") or a kaggle.com link.",
+      call. = FALSE
     )
   }
   x <- trimws(competition)
   parts <- strsplit(x, "/", fixed = TRUE)[[1]]
   parts <- parts[nzchar(parts)]
-  
+
   if (!grepl("://", x, fixed = TRUE)) {
     idx <- match("competitions", tolower(parts))
     if (!is.na(idx) && length(parts) >= idx + 1L) {
@@ -326,13 +325,13 @@
     }
     stop_slug(x)
   }
-  
+
   u <- httr::parse_url(x)
   parts <- strsplit(u$path %||% "", "/")[[1]]
   parts <- parts[nzchar(parts)]
   idx <- match("competitions", tolower(parts))
   if (grepl("(^|\\.)kaggle\\.com$", tolower(u$hostname %||% "")) &&
-      !is.na(idx) && length(parts) >= idx + 1L) {
+    !is.na(idx) && length(parts) >= idx + 1L) {
     return(parts[idx + 1L])
   }
   stop_slug(x)
@@ -358,7 +357,7 @@
   }
   if (code == 404) {
     stop("Competition '", slug, "' was not found (HTTP 404). Check the slug or link.",
-         call. = FALSE
+      call. = FALSE
     )
   }
   httr::stop_for_status(resp, task = paste("fetch competition", slug))
@@ -380,6 +379,7 @@
 #' @keywords internal
 #' @noRd
 .fetch_competition <- function(slug, files, cache_dir) {
+  cache_dir <- .consent_cache_dir(cache_dir)
   key <- paste0("competition_", gsub("[^A-Za-z0-9._-]+", "_", slug))
   if (!is.null(files)) {
     key <- paste0(
@@ -397,20 +397,20 @@
     message("--> Using cached copy in ", target)
     return(target)
   }
-  
+
   unlink(target, recursive = TRUE)
   dir.create(target, recursive = TRUE)
-  
+
   .check_html <- function(resp, what) {
     ctype <- httr::headers(resp)[["content-type"]]
     if (!is.null(ctype) && grepl("text/html", ctype, fixed = TRUE)) {
       stop("The server returned a web page instead of data for ", what,
-           ". Log in at kaggle.com, accept the competition's rules and try again.",
-           call. = FALSE
+        ". Log in at kaggle.com, accept the competition's rules and try again.",
+        call. = FALSE
       )
     }
   }
-  
+
   .fetch_zip <- function(url) {
     message("--> Downloading ", url)
     archive <- tempfile("download_")
@@ -425,7 +425,7 @@
     .check_html(resp, paste0("competition '", slug, "'"))
     .extract_download(archive, target, resp)
   }
-  
+
   if (is.null(files)) {
     .fetch_zip(sprintf("%s/competitions/data/download-all/%s", .kaggle_api, slug))
   } else {
@@ -452,9 +452,11 @@
     if (missing_file) {
       # Kaggle has retired the per-file endpoint: fall back to the full
       # archive, then keep only the requested files.
-      message("--> Per-file download unavailable (HTTP 404); ",
-              "downloading the full competition archive instead and ",
-              "extracting only the requested file(s).")
+      message(
+        "--> Per-file download unavailable (HTTP 404); ",
+        "downloading the full competition archive instead and ",
+        "extracting only the requested file(s)."
+      )
       unlink(target, recursive = TRUE)
       dir.create(target, recursive = TRUE)
       .fetch_zip(sprintf("%s/competitions/data/download-all/%s", .kaggle_api, slug))
@@ -465,7 +467,7 @@
       }
     }
   }
-  
+
   file.create(done_flag)
   target
 }
@@ -481,6 +483,7 @@
 #' @keywords internal
 #' @noRd
 .fetch_and_extract <- function(dl, cache_dir) {
+  cache_dir <- .consent_cache_dir(cache_dir)
   target <- if (is.null(cache_dir)) {
     tempfile("model_")
   } else {
@@ -491,12 +494,12 @@
     message("--> Using cached copy in ", target)
     return(target)
   }
-  
+
   unlink(target, recursive = TRUE)
   dir.create(target, recursive = TRUE)
   archive <- tempfile("download_")
   on.exit(unlink(archive), add = TRUE)
-  
+
   message("--> Downloading ", dl$url)
   resp <- httr::GET(
     dl$url,
@@ -504,14 +507,14 @@
     if (interactive()) httr::progress()
   )
   .stop_for_access(resp, dl$url)
-  
+
   ctype <- httr::headers(resp)[["content-type"]]
   if (!is.null(ctype) && grepl("text/html", ctype, fixed = TRUE)) {
     stop("The server returned a web page instead of a model file. Check the URL.",
-         call. = FALSE
+      call. = FALSE
     )
   }
-  
+
   .extract_download(archive, target, resp)
   file.create(done_flag)
   target
@@ -533,7 +536,7 @@
   is_zip <- .has_magic(bytes, as.raw(c(0x50, 0x4b, 0x03, 0x04)))
   is_gzip <- .has_magic(bytes, as.raw(c(0x1f, 0x8b)))
   is_tar <- .has_magic(bytes, charToRaw("ustar"), offset = 257)
-  
+
   if (is_zip) {
     .check_entries(utils::unzip(path, list = TRUE)$Name)
     utils::unzip(path, exdir = exdir)
@@ -550,7 +553,7 @@
     name <- .remote_filename(resp)
     # A raw GGUF download may come without a useful file name.
     if (.has_magic(bytes, charToRaw("GGUF")) &&
-        !grepl("\\.gguf$", name, ignore.case = TRUE)) {
+      !grepl("\\.gguf$", name, ignore.case = TRUE)) {
       name <- paste0(tools::file_path_sans_ext(name), ".gguf")
     }
     file.copy(path, file.path(exdir, name))
@@ -585,7 +588,7 @@
     grepl("(^|[/\\\\])\\.\\.([/\\\\]|$)", entries)
   if (any(bad)) {
     stop("Archive contains unsafe paths: ", paste(entries[bad], collapse = ", "),
-         call. = FALSE
+      call. = FALSE
     )
   }
   invisible(NULL)
@@ -628,25 +631,23 @@
     return("gguf")
   }
   if (!is.na(.keras_hub_dir(files)) ||
-      any(grepl("\\.(keras|h5|hdf5)$", b, ignore.case = TRUE)) ||
-      any(b %in% c("saved_model.pb", "saved_model.pbtxt"))) {
+    any(grepl("\\.(keras|h5|hdf5)$", b, ignore.case = TRUE)) ||
+    any(b %in% c("saved_model.pb", "saved_model.pbtxt"))) {
     return("keras")
   }
   if (any(grepl("\\.(pt|pth|ts|torchscript)$", b, ignore.case = TRUE))) {
     return("torch_script")
   }
-  if (length(.xgb_candidates(files))) {
-    return("xgboost")
-  }
-  
   if (!is.na(.hf_transformers_dir(files))) {
     return("transformers")
   }
-  
+  if (length(.xgb_candidates(files))) {
+    return("xgboost")
+  }
   stop("Couldn't tell what kind of model this is. Files found:\n  ",
-       paste(utils::head(b, 20), collapse = "\n  "),
-       "\nSet `model_type` explicitly.",
-       call. = FALSE
+    paste(utils::head(b, 20), collapse = "\n  "),
+    "\nSet `model_type` explicitly.",
+    call. = FALSE
   )
 }
 
@@ -666,22 +667,22 @@
   if (!is.na(hub_dir)) {
     return(.load_keras_hub(hub_dir))
   }
-  
+
   # 2. A full saved Keras model (.keras / .h5), not a weights-only file.
   full <- grep("\\.(keras|h5|hdf5)$", all_files, value = TRUE, ignore.case = TRUE)
   full <- full[!grepl("\\.weights\\.h5$", full, ignore.case = TRUE)]
   if (length(full)) {
     return(.load_keras_file(full[[1]]))
   }
-  
+
   # 3. TensorFlow SavedModel directory (TF Hub models, tf.saved_model.save, ...)
   sm <- grep("(^|/)saved_model\\.(pb|pbtxt)$", all_files, value = TRUE)
   if (length(sm)) {
     return(.load_saved_model(dirname(sm[[1]])))
   }
-  
+
   stop("No KerasHub preset, .keras/.h5 model, or TensorFlow SavedModel found.",
-       call. = FALSE
+    call. = FALSE
   )
 }
 
@@ -713,6 +714,7 @@
 #' @noRd
 .load_keras_hub <- function(dir) {
   .require_pkg("reticulate")
+  .consent_python("keras_hub", "keras, keras-hub, tensorflow")
   message("--> Loading KerasHub preset...")
   if (requireNamespace("keras3", quietly = TRUE)) loadNamespace("keras3")
   if ("py_require" %in% getNamespaceExports("reticulate")) {
@@ -720,12 +722,12 @@
   }
   if (!reticulate::py_module_available("keras_hub")) {
     stop("This model is a KerasHub preset. Install the Python package once with:\n",
-         "  reticulate::py_install(\"keras-hub\")",
-         call. = FALSE
+      "  reticulate::py_install(\"keras-hub\")",
+      call. = FALSE
     )
   }
   kh <- reticulate::import("keras_hub")
-  
+
   # Pick the class: task.json if present; otherwise a text backbone with a
   # matching *CausalLM class is a language model (GPT2Backbone -> GPT2CausalLM).
   # Current Kaggle presets (incl. GPT-2) ship no task.json.
@@ -738,7 +740,7 @@
     module <- cfg$module
   } else if (file.exists(file.path(dir, "tokenizer.json"))) {
     backbone <- jsonlite::fromJSON(file.path(dir, "config.json"),
-                                   simplifyVector = FALSE
+      simplifyVector = FALSE
     )$class_name %||% ""
     lm <- sub("Backbone$", "CausalLM", backbone)
     if (grepl("Backbone$", backbone) && reticulate::py_has_attr(kh$models, lm)) {
@@ -750,37 +752,37 @@
   } else {
     reticulate::py_get_attr(reticulate::import(module), class_name)
   }
-  
+
   # KerasHub's preprocessing layers need tensorflow + tensorflow-text, and
   # tensorflow-text has no Windows build after 2.10. Without them, image
   # models skip KerasHub's preprocessor and are preprocessed in R instead.
   plan <- keras_hub_preprocessing_plan(dir, have_tf_libs = keras_hub_tf_libs_available())
   if (plan == "unsupported_text") stop(tf_text_missing_message(), call. = FALSE)
-  
+
   message("--> Loading as keras_hub.models.", class_name)
   if (plan != "kerashub") {
     message(
       "--> tensorflow-text isn't available, so KerasHub preprocessing is skipped",
       switch(plan,
-             r_image = " and images are resized/rescaled in R",
-             r_bpe = " and text is tokenized in R",
-             ""
+        r_image = " and images are resized/rescaled in R",
+        r_bpe = " and text is tokenized in R",
+        ""
       )
     )
   }
   args <- if (plan == "kerashub") list(dir) else list(dir, preprocessor = NULL)
-  
+
   # No silent fallback: if loading fails, show KerasHub's real error.
   model <- tryCatch(
     do.call(cls$from_preset, args),
     error = function(e) {
       stop("KerasHub couldn't load this preset as ", class_name, ":\n",
-           conditionMessage(e),
-           call. = FALSE
+        conditionMessage(e),
+        call. = FALSE
       )
     }
   )
-  
+
   # Language models (GPT-2, OPT, SmolLM, ...) get a text-generation function.
   if (reticulate::py_has_attr(model, "generate")) {
     message("--> Language model: call the result with a prompt string.")
@@ -803,7 +805,7 @@
       unlist(out)
     })
   }
-  
+
   converter <- if (plan == "r_image") keras_hub_image_converter(dir) else NULL
   prep <- if (is.null(converter)) {
     identity
@@ -880,6 +882,8 @@ tf_text_missing_message <- function() {
 #' @keywords internal
 #' @noRd
 .load_keras_file <- function(path) {
+  .require_pkg("reticulate")
+  .consent_python("keras", "keras, tensorflow")
   message("--> Loading Keras model...")
   if (requireNamespace("keras3", quietly = TRUE)) {
     model <- keras3::load_model(path)
@@ -907,10 +911,11 @@ tf_text_missing_message <- function() {
 .load_saved_model <- function(dir) {
   .require_pkg("tensorflow")
   .require_pkg("reticulate")
+  .consent_python("tensorflow", "tensorflow")
   message("--> Loading TensorFlow SavedModel...")
   tf <- tensorflow::tf
   obj <- tf$saved_model$load(dir)
-  
+
   call_model <- if (reticulate::py_has_attr(obj, "__call__")) {
     function(x) reticulate::py_call(obj, x)
   } else {
@@ -921,7 +926,7 @@ tf_text_missing_message <- function() {
       if (is.list(out) && length(out) == 1) out[[1]] else out
     }
   }
-  
+
   to_r <- function(x) if (is.list(x)) lapply(x, to_r) else as.array(x)
   function(input_data) {
     x <- tf$constant(as.array(.as_numeric_input(input_data)), dtype = tf$float32)
@@ -989,7 +994,7 @@ apply_image_converter <- function(x, cfg) {
   if (length(dim(x)) != 4) {
     stop("Expected images as an array [batch, height, width, channels].", call. = FALSE)
   }
-  
+
   size <- as.integer(unlist(cfg[["image_size"]]))
   if (length(size) == 2 && !identical(dim(x)[2:3], size)) {
     .require_pkg("keras3")
@@ -1000,7 +1005,7 @@ apply_image_converter <- function(x, cfg) {
       crop_to_aspect_ratio = isTRUE(cfg[["crop_to_aspect_ratio"]])
     ))
   }
-  
+
   x <- per_channel(x, cfg[["scale"]], `*`)
   per_channel(x, cfg[["offset"]], `+`)
 }
@@ -1024,8 +1029,8 @@ per_channel <- function(x, v, op) {
   n_channels <- dim(x)[length(dim(x))]
   if (length(v) != n_channels) {
     stop("Image has ", n_channels, " channels but the model expects ",
-         length(v), ".",
-         call. = FALSE
+      length(v), ".",
+      call. = FALSE
     )
   }
   sweep(x, length(dim(x)), v, op)
@@ -1063,7 +1068,7 @@ per_channel <- function(x, v, op) {
 #' @noRd
 .bpe_tokenizer <- function(dir) {
   f <- .bpe_files(dir)
-  
+
   # GPT-2 maps each byte to a printable character (space -> "Ġ", ...).
   bs <- c(33:126, 161:172, 174:255)
   cs <- bs
@@ -1071,7 +1076,7 @@ per_channel <- function(x, v, op) {
   bs <- c(bs, extra)
   cs <- c(cs, 256L + seq_along(extra) - 1L)
   char_byte <- stats::setNames(bs, intToUtf8(cs, multiple = TRUE))
-  
+
   # Internally every token is a string of 2-digit hex byte codes ("4865" = "He").
   # Plain-ASCII keys make hashed lookups safe whatever the system encoding
   # (environment keys are converted to the native encoding, which would mangle
@@ -1080,29 +1085,29 @@ per_channel <- function(x, v, op) {
     chars <- strsplit(enc2utf8(tokens), "", fixed = TRUE)
     hex <- sprintf("%02x", char_byte[unlist(chars)])
     vapply(split(hex, rep.int(seq_along(chars), lengths(chars))), paste, character(1),
-           collapse = "", USE.NAMES = FALSE
+      collapse = "", USE.NAMES = FALSE
     )
   }
-  
+
   vocab <- unlist(jsonlite::fromJSON(f$vocab, simplifyVector = FALSE)) # token -> id
   vocab_hex <- to_hex(names(vocab))
   vocab_ids <- as.integer(vocab)
   token_id <- list2env(stats::setNames(as.list(vocab_ids), vocab_hex), hash = TRUE)
   id_hex <- character(max(vocab_ids) + 1)
   id_hex[vocab_ids + 1] <- vocab_hex
-  
+
   merges <- readLines(f$merges, encoding = "UTF-8", warn = FALSE)
   merges <- merges[nzchar(merges) & !startsWith(merges, "#version")]
   halves <- do.call(rbind, strsplit(merges, " ", fixed = TRUE))
   merge_keys <- paste(to_hex(halves[, 1]), to_hex(halves[, 2]))
   ranks <- list2env(stats::setNames(as.list(seq_along(merge_keys)), merge_keys), hash = TRUE)
-  
+
   cache <- new.env(hash = TRUE)
   pattern <- paste0(
     "(*UCP)'s|'t|'re|'ve|'m|'ll|'d| ?\\p{L}+| ?\\p{N}+| ?[^\\s\\p{L}\\p{N}]+",
     "|\\s+(?!\\S)|\\s+"
   )
-  
+
   # Standard GPT-2 BPE on one pre-token: repeatedly merge the lowest-ranked
   # adjacent pair (all its occurrences) until no pair is in the merge list.
   bpe <- function(parts) {
@@ -1135,7 +1140,7 @@ per_channel <- function(x, v, op) {
     assign(key, parts, envir = cache)
     parts
   }
-  
+
   encode <- function(text) {
     text <- enc2utf8(text)
     pieces <- regmatches(text, gregexpr(pattern, text, perl = TRUE))[[1]]
@@ -1144,7 +1149,7 @@ per_channel <- function(x, v, op) {
     }))
     unlist(mget(tokens, envir = token_id), use.names = FALSE)
   }
-  
+
   decode <- function(ids) {
     if (!length(ids)) {
       return("")
@@ -1155,7 +1160,7 @@ per_channel <- function(x, v, op) {
     Encoding(out) <- "UTF-8"
     out
   }
-  
+
   end_id <- get0(to_hex("<|endoftext|>"), envir = token_id, inherits = FALSE)
   list(encode = encode, decode = decode, end_id = end_id)
 }
@@ -1175,7 +1180,7 @@ per_channel <- function(x, v, op) {
 .bpe_generator <- function(model, tok) {
   current_sampler <- NULL
   stop_ids <- if (is.null(tok$end_id)) NULL else reticulate::tuple(as.integer(tok$end_id))
-  
+
   function(prompt, max_length = 64L, sampler = "top_k", strip_prompt = FALSE) {
     if (!identical(sampler, current_sampler)) { # recompiling is slow
       model$compile(sampler = sampler)
@@ -1188,25 +1193,25 @@ per_channel <- function(x, v, op) {
     if (any(n == 0)) stop("Prompts must not be empty.", call. = FALSE)
     if (any(n >= max_length)) {
       stop("max_length (", max_length, ") must be larger than the prompt length (",
-           max(n), " tokens).",
-           call. = FALSE
+        max(n), " tokens).",
+        call. = FALSE
       )
     }
-    
+
     token_ids <- matrix(0L, length(prompt), max_length)
     padding_mask <- matrix(FALSE, length(prompt), max_length)
     for (i in seq_along(ids)) {
       token_ids[i, seq_len(n[i])] <- ids[[i]]
       padding_mask[i, seq_len(n[i])] <- TRUE
     }
-    
+
     out <- model$generate(
       list(token_ids = token_ids, padding_mask = padding_mask),
       stop_token_ids = stop_ids
     )
     out_ids <- .to_r_matrix(out$token_ids)
     out_mask <- .to_r_matrix(out$padding_mask)
-    
+
     vapply(seq_along(prompt), function(i) {
       row <- out_ids[i, as.logical(out_mask[i, ])]
       if (strip_prompt) row <- row[-seq_len(n[i])]
@@ -1247,7 +1252,7 @@ per_channel <- function(x, v, op) {
   pt_file <- .first_match(all_files, "\\.pt$")
   if (is.na(pt_file)) pt_file <- .first_match(all_files, "\\.(pth|ts|torchscript)$")
   if (is.na(pt_file)) stop("No .pt/.pth TorchScript file found.", call. = FALSE)
-  
+
   message("--> Loading TorchScript model...")
   model <- tryCatch(
     torch::jit_load(pt_file),
@@ -1261,7 +1266,7 @@ per_channel <- function(x, v, op) {
     }
   )
   try(model$eval(), silent = TRUE)
-  
+
   to_r <- function(x) {
     if (inherits(x, "torch_tensor")) {
       torch::as_array(x$cpu())
@@ -1271,7 +1276,7 @@ per_channel <- function(x, v, op) {
       x
     }
   }
-  
+
   function(input_data) {
     x <- if (inherits(input_data, "torch_tensor")) {
       input_data
@@ -1299,7 +1304,7 @@ per_channel <- function(x, v, op) {
   is_model_json <- function(f) {
     !grepl("\\.json$", f, ignore.case = TRUE) ||
       grepl("\"learner\"", paste(readLines(f, n = 50, warn = FALSE), collapse = ""),
-            fixed = TRUE
+        fixed = TRUE
       )
   }
   cand <- Filter(is_model_json, cand)
@@ -1318,8 +1323,8 @@ per_channel <- function(x, v, op) {
   cand <- .xgb_candidates(all_files)
   if (!length(cand)) {
     stop("No native XGBoost model (.ubj/.json/.model/.bin) found. ",
-         "Pickle/joblib files can't be read from R.",
-         call. = FALSE
+      "Pickle/joblib files can't be read from R.",
+      call. = FALSE
     )
   }
   message("--> Loading XGBoost model...")
@@ -1345,15 +1350,16 @@ per_channel <- function(x, v, op) {
   ggufs <- grep("\\.gguf$", all_files, value = TRUE, ignore.case = TRUE)
   if (!length(ggufs)) stop("No .gguf file found.", call. = FALSE)
   path <- .pick_gguf(ggufs)
-  
+
   if (!localLLM::lib_is_installed()) {
+    .consent_localllm()
     message("--> Installing the llama.cpp backend for localLLM (one time)...")
     localLLM::install_localLLM()
   }
   message("--> GGUF language model: ", basename(path))
-  
+
   is_chat <- grepl("instruct|chat|[-_.]it([-_.]|$)", basename(path), ignore.case = TRUE)
-  
+
   function(prompt,
            max_length = 64L,
            sampler = "greedy",
@@ -1406,10 +1412,10 @@ per_channel <- function(x, v, op) {
 #' @noRd
 .gguf_sampler <- function(sampler) {
   switch(sampler,
-         greedy = list(temperature = 0, top_k = 40L, top_p = 1),
-         top_k  = list(temperature = 0.8, top_k = 40L, top_p = 1),
-         top_p  = list(temperature = 0.8, top_k = 40L, top_p = 0.9),
-         stop("sampler must be \"greedy\", \"top_k\" or \"top_p\".", call. = FALSE)
+    greedy = list(temperature = 0, top_k = 40L, top_p = 1),
+    top_k = list(temperature = 0.8, top_k = 40L, top_p = 1),
+    top_p = list(temperature = 0.8, top_k = 40L, top_p = 0.9),
+    stop("sampler must be \"greedy\", \"top_k\" or \"top_p\".", call. = FALSE)
   )
 }
 
@@ -1473,41 +1479,42 @@ per_channel <- function(x, v, op) {
   dir <- .hf_transformers_dir(all_files)
   if (is.na(dir)) {
     stop("No Hugging Face checkpoint (config.json + safetensors) found.",
-         call. = FALSE
+      call. = FALSE
     )
   }
   .tidy_download_names(dir)
-  
+
   .require_pkg("reticulate")
+  .consent_python("keras_hub", "keras, keras-hub, tensorflow")
   if (requireNamespace("keras3", quietly = TRUE)) loadNamespace("keras3")
   if ("py_require" %in% getNamespaceExports("reticulate")) {
     try(getExportedValue("reticulate", "py_require")("keras-hub"), silent = TRUE)
   }
   if (!reticulate::py_module_available("keras_hub")) {
     stop("Hugging Face checkpoints are loaded through KerasHub. Install it once with:\n",
-         "  reticulate::py_install(\"keras-hub\")",
-         call. = FALSE
+      "  reticulate::py_install(\"keras-hub\")",
+      call. = FALSE
     )
   }
   kh <- reticulate::import("keras_hub")
-  
+
   arch <- jsonlite::fromJSON(file.path(dir, "config.json"),
-                             simplifyVector = FALSE
+    simplifyVector = FALSE
   )$model_type
   message("--> Hugging Face checkpoint (", arch, "); converting with KerasHub...")
-  
+
   lm <- tryCatch(
     kh$models$CausalLM$from_preset(dir),
     error = function(e) {
       stop("KerasHub couldn't load this '", arch, "' checkpoint:\n  ",
-           conditionMessage(e),
-           "\nIf KerasHub doesn't support this architecture, try a GGUF build ",
-           "of the model instead (model_type = \"gguf\").",
-           call. = FALSE
+        conditionMessage(e),
+        "\nIf KerasHub doesn't support this architecture, try a GGUF build ",
+        "of the model instead (model_type = \"gguf\").",
+        call. = FALSE
       )
     }
   )
-  
+
   function(prompt, max_length = 64L, sampler = "greedy", strip_prompt = FALSE) {
     prompt <- as.character(prompt)
     lm$compile(sampler = sampler)
@@ -1582,3 +1589,112 @@ per_channel <- function(x, v, op) {
 #' @noRd
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
+# User consent -----------------------------------------------------------
+
+.consent_env <- new.env(parent = emptyenv())
+
+.consent_option <- function() paste0(.pkg_name(), ".consent")
+
+.ask_yes_no <- function(question) {
+  isTRUE(utils::askYesNo(question, default = FALSE))
+}
+
+.has_consent <- function(topic, details, question = "Do you want to continue?") {
+  preset <- getOption(.consent_option())
+  if (!is.null(preset)) {
+    return(isTRUE(preset))
+  }
+  if (isTRUE(.consent_env[[topic]])) {
+    return(TRUE)
+  }
+  if (!interactive()) {
+    return(FALSE)
+  }
+  message(details)
+  ok <- .ask_yes_no(question)
+  if (ok) .consent_env[[topic]] <- TRUE
+  ok
+}
+
+.require_consent <- function(topic, details, manual) {
+  if (!.has_consent(topic, details)) {
+    stop(details, "\nNothing was installed, because you haven't agreed to it. Either\n",
+      "  * run this again in an interactive session and answer \"yes\",\n",
+      "  * agree in advance with options(", .consent_option(), " = TRUE), or\n",
+      "  * ", manual,
+      call. = FALSE
+    )
+  }
+  invisible(NULL)
+}
+
+.consent_python <- function(module, packages) {
+  if (reticulate::py_available(initialize = FALSE)) {
+    if (!isTRUE(reticulate::py_config()$ephemeral) ||
+      reticulate::py_module_available(module)) {
+      return(invisible(NULL))
+    }
+  } else {
+    for (pkg in c("keras3", "tensorflow")) requireNamespace(pkg, quietly = TRUE)
+    # NULL means no existing Python was found, so one would be installed.
+    if (!is.null(reticulate::py_discover_config())) {
+      return(invisible(NULL))
+    }
+  }
+  .require_consent(
+    paste0("python_", module),
+    details = paste0(
+      "This model needs Python packages that aren't set up yet. The reticulate ",
+      "package will download and install them (", packages, "), and Python itself ",
+      "if necessary, in its own cache directory. This can take several GB."
+    ),
+    manual = "set up Python yourself and select it with reticulate::use_virtualenv()."
+  )
+}
+
+.consent_localllm <- function() {
+  .require_consent(
+    "localllm",
+    details = paste0(
+      "GGUF models need the llama.cpp backend of the localLLM package. This will ",
+      "download pre-compiled binaries from GitHub into localLLM's user data directory."
+    ),
+    manual = "run localLLM::install_localLLM() yourself."
+  )
+}
+
+.default_cache_dir <- function() tools::R_user_dir(.pkg_name(), which = "cache")
+
+.consent_cache_dir <- function(cache_dir) {
+  if (is.null(cache_dir)) {
+    return(NULL)
+  }
+  default <- .default_cache_dir()
+  same <- identical(
+    normalizePath(cache_dir, winslash = "/", mustWork = FALSE),
+    normalizePath(default, winslash = "/", mustWork = FALSE)
+  )
+  if (!same) {
+    return(cache_dir)
+  }
+  if (dir.exists(default) && !isFALSE(getOption(.consent_option()))) {
+    return(cache_dir)
+  }
+  ok <- .has_consent(
+    "cache",
+    details = paste0(
+      "Downloads can be kept for later sessions in\n  ", default, "\n",
+      "Models can be several GB. Remove them at any time with clear_model_cache().\n",
+      "If you answer \"no\", a temporary directory is used for this session only."
+    ),
+    question = "Create this directory and keep downloads there?"
+  )
+  if (ok) {
+    return(cache_dir)
+  }
+  message(
+    "--> Using a temporary directory. To keep downloads, set options(",
+    .consent_option(), " = TRUE) or choose a `cache_dir`."
+  )
+  NULL
+}

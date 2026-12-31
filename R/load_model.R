@@ -27,7 +27,7 @@
 #'   * any direct URL to an archive (`.tar.gz`, `.tgz`, `.tar`, `.zip`) or to
 #'     a single model file.
 #' @param model_type One of `"auto"` (detect from the downloaded files),
-#'   `"keras"`, `"torch_script"`, `"xgboost"` or `"gguf"`.
+#'   `"keras"`, `"torch_script"`, `"xgboost"`, `"gguf"` or `"transformers"`.
 #' @param cache_dir Directory where downloads are unpacked and reused on later
 #'   calls. Defaults to this package's user cache directory (see
 #'   [tools::R_user_dir()]). Use `NULL` to download into a fresh temporary
@@ -91,27 +91,27 @@
 #' @export
 
 load_model <- function(url,
-                       model_type = c("auto", "keras", "torch_script", "xgboost", "gguf"),
+                       model_type = c("auto", "keras", "torch_script", "xgboost", "gguf", "transformers"),
                        cache_dir = tools::R_user_dir(.pkg_name(), which = "cache")) {
   model_type <- match.arg(model_type)
-  
+
   dl <- .resolve_download(url)
   model_dir <- .fetch_and_extract(dl, cache_dir)
   all_files <- list.files(model_dir, full.names = TRUE, recursive = TRUE)
   if (length(all_files) == 0) {
     stop("The download contained no files.", call. = FALSE)
   }
-  
+
   if (model_type == "auto") {
     model_type <- .detect_type(all_files)
     message("--> Detected model type: ", model_type)
   }
-  
+
   switch(model_type,
-         keras        = .load_keras(all_files),
-         torch_script = .load_torch_script(all_files),
-         xgboost      = .load_xgboost(all_files),
-         gguf         = .load_gguf(all_files),
-         transformers = .load_hf_transformers(all_files)
+    keras        = .load_keras(all_files),
+    torch_script = .load_torch_script(all_files),
+    xgboost      = .load_xgboost(all_files),
+    gguf         = .load_gguf(all_files),
+    transformers = .load_hf_transformers(all_files)
   )
 }

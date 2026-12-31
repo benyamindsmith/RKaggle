@@ -5,6 +5,7 @@
 
 * Load and Inspect pre-trained models with `load_model()` and `list_model_variations()`.
 * Load and inspect competition data with `get_competition()` and `list_competition_files()`. 
+* Removes models and data kept in the default cache directory with `clear_model_cache()`.
 * Created CITATION file. 
 
 ### Version 0.1.2

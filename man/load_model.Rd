@@ -6,7 +6,7 @@
 \usage{
 load_model(
   url,
-  model_type = c("auto", "keras", "torch_script", "xgboost", "gguf"),
+  model_type = c("auto", "keras", "torch_script", "xgboost", "gguf", "transformers"),
   cache_dir = tools::R_user_dir(.pkg_name(), which = "cache")
 )
 }
@@ -24,7 +24,7 @@ load_model(
   a single model file.}
 
 \item{model_type}{One of `"auto"` (detect from the downloaded files),
-`"keras"`, `"torch_script"`, `"xgboost"` or `"gguf"`.}
+`"keras"`, `"torch_script"`, `"xgboost"`, `"gguf"` or `"transformers"`.}
 
 \item{cache_dir}{Directory where downloads are unpacked and reused on later
 calls. Defaults to this package's user cache directory (see
