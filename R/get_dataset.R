@@ -1,6 +1,6 @@
 #' Download and Read a Dataset from Kaggle
 #'
-#' This function retrieves a dataset from Kaggle by downloading its metadata and associated ZIP file and then reads all supported files contained in its archive. Each supported file is loaded into appropriate function (see details for more information about this). The function returns a single data frame if there is only one file detected and an unnamed list of data frames otherwise. This function is only capable of pulling data from Kaggle Datasets and not competitions.
+#' This function retrieves a dataset from Kaggle by downloading its metadata and associated ZIP file and reads all supported files contained in its archive. Each supported file is loaded with the appropriate function (see Details). The function returns a single data frame if there is only one file detected and a list of data frames otherwise. This function is only capable of pulling data from Kaggle Datasets and not competitions. To download data from competitions, see [get_competition()].
 #'
 #' @param dataset A character string specifying the dataset identifier on Kaggle. It should follow the format "username/dataset-name".
 #'
@@ -12,7 +12,7 @@
 #'   \item \code{jsonlite::fromJSON} for JSON files.
 #'   \item \code{readRDS} for RDS files.
 #'   \item \code{arrow::read_parquet} for Parquet files.
-#'   \item \code{readODS::read_ods} for ODS files
+#'   \item \code{readODS::read_ods} for ODS files.
 #'   \item \code{sf::read_sf} for SHP and GEOJSON files.
 #'   \item \code{arrow::read_feather} for Feather files.
 #' }
@@ -22,75 +22,71 @@
 #'   \item No ZIP file URL is found in the metadata.
 #'   \item No supported data files are found in the unzipped contents.
 #' }
-#' 
-#' @returns An named list of dataframes corresponding to the files that were able to be read by \code{get_data()}. If only one file is able to be read, a individual dataframe is returned.
+#'
+#' @returns A list of dataframes corresponding to the files that were able to be read by \code{get_data()}. If only one file is able to be read, a individual dataframe is returned.
 #'
 #' @examples
 #' \donttest{
-#'   # Download and read the "canadian-prime-ministers" dataset from Kaggle
-#'   canadian_prime_ministers <- get_dataset("benjaminsmith/canadian-prime-ministers")
-#'   canadian_prime_ministers
-#'   
-#'   # csv 
-#'   canadian_prime_ministers <- get_dataset("benjaminsmith/canadian-prime-ministers")
-#'   # tsv 
-#'   arabic_twitter <- get_dataset("mksaad/arabic-sentiment-twitter-corpus")
-#'   # xlsx
-#'   hr_data <- get_dataset("kmldas/hr-employee-data-descriptive-analytics")
-#'   # json
-#'   iris_json <- get_dataset("rtatman/iris-dataset-json-version")
-#'   # rds
-#'   br_pop_2019<-get_dataset("ianfukushima/br-pop-2019")
-#'   # parquet
-#'   iris_datasets<-get_dataset("gpreda/iris-dataset")
-#'   #ods
-#'   new_houses <- get_dataset("nm8883/new-houses-built-each-year-in-england")
-#'   #shp
-#'   india_states <- get_dataset("dhruvanurag20/final-shp")
-#'   #geojson
-#'   montreal <- get_dataset("rinichristy/montreal-geojson")
-#'   #feather
-#'   ncaa <- get_dataset("corochann/ncaa-march-madness-2020-womens")
+#' # csv
+#' canadian_prime_ministers <- get_dataset("benjaminsmith/canadian-prime-ministers")
+#' # tsv
+#' arabic_twitter <- get_dataset("mksaad/arabic-sentiment-twitter-corpus")
+#' # xlsx
+#' hr_data <- get_dataset("kmldas/hr-employee-data-descriptive-analytics")
+#' # json
+#' iris_json <- get_dataset("rtatman/iris-dataset-json-version")
+#' # rds
+#' br_pop_2019 <- get_dataset("ianfukushima/br-pop-2019")
+#' # parquet
+#' iris_datasets <- get_dataset("gpreda/iris-dataset")
+#' # ods
+#' new_houses <- get_dataset("nm8883/new-houses-built-each-year-in-england")
+#' # shp
+#' india_states <- get_dataset("dhruvanurag20/final-shp")
+#' # geojson
+#' montreal <- get_dataset("rinichristy/montreal-geojson")
+#' # feather
+#' ncaa <- get_dataset("corochann/ncaa-march-madness-2020-womens")
 #' }
-#'
+#' @seealso [get_competition()], [list_competition_files()]
 #' @import httr readr withr readxl jsonlite arrow sf
 #' @export
 get_dataset <- function(dataset) {
   # Construct the metadata URL and fetch the metadata from Kaggle
   metadata_url <- paste0("www.kaggle.com/datasets/", dataset, "/croissant/download")
   response <- httr::GET(metadata_url)
-  
+
   # Ensure the request succeeded
   if (httr::http_status(response)$category != "Success") {
     stop("Failed to fetch metadata.")
   }
-  
+
   # Parse the metadata
   metadata <- httr::content(response, as = "parsed", type = "application/json")
-  
+
   # Locate the ZIP file URL in the metadata
   distribution <- metadata$distribution
   zip_url <- NULL
-  
+
   for (file in distribution) {
     if (file$encodingFormat == "application/zip") {
       zip_url <- file$contentUrl
       break
     }
   }
-  
+
   if (is.null(zip_url)) {
     stop("No ZIP file URL found in the metadata.")
   }
-  
+
   # Download the ZIP file. withr::local_tempfile ensures temporary cleanup.
   temp_file <- withr::local_tempfile(fileext = ".zip")
   utils::download.file(zip_url, temp_file, mode = "wb")
-  
+
   # Unzip the downloaded file into a temporary directory
   unzip_dir <- withr::local_tempdir()
   utils::unzip(temp_file, exdir = unzip_dir)
-  
+
   # Read every supported data file using the shared reader helpers in utils.R
   .read_all_data_files(unzip_dir)
 }

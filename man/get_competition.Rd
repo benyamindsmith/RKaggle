@@ -70,16 +70,16 @@ The function stops with an error if any of the following occur:
 }
 \examples{
 \donttest{
-  # Download and read a whole competition (requires authentication and
-  # having accepted the competition's rules)
-  bdb <- get_competition("nfl-big-data-bowl-2027")
+# Download and read a whole competition (requires authentication and
+# having accepted the competition's rules)
+bdb <- get_competition("nfl-big-data-bowl-2027")
 
-  # Save the extracted files to a local folder
-  bdb <- get_competition("nfl-big-data-bowl-2027", path = "./bdb")
+# Save the extracted files to a local folder
+bdb <- get_competition("nfl-big-data-bowl-2027", path = "./bdb")
 
-  # Download only some of the files
-  file_list <- list_competition_files("nfl-big-data-bowl-2027")
-  bdb <- get_competition("nfl-big-data-bowl-2027", files = file_list$file[1:2])
+# Download only some of the files
+file_list <- list_competition_files("nfl-big-data-bowl-2027")
+bdb <- get_competition("nfl-big-data-bowl-2027", files = file_list$file[1:2])
 }
 
 }

@@ -3,11 +3,9 @@
 #' Lists every framework/variation of a public Kaggle model, to help find the
 #' handle to pass to [load_model()].
 #'
-#' @param model `"owner/model"` or a `https://www.kaggle.com/models/owner/model`
-#'   link.
+#' @param model `"owner/model"` or a `https://www.kaggle.com/models/owner/model` link.
 #'
-#' @return A data frame with columns `framework`, `variation`, `version`
-#'   (latest version number) and `handle`.
+#' @return A data frame with columns `framework`, `variation`, `version` (latest version number) and `handle`.
 #'
 #' @seealso [load_model()]
 #'
@@ -23,17 +21,17 @@ list_model_variations <- function(model) {
   if (length(h) < 2) {
     stop("Use 'owner/model', e.g. 'qwen-lm/qwen2.5'.", call. = FALSE)
   }
-  
+
   meta <- .kaggle_model_meta(h[1], h[2])
   if (!length(meta$instances)) {
     stop("No variations listed for ", h[1], "/", h[2], call. = FALSE)
   }
-  
+
   out <- do.call(rbind, lapply(meta$instances, function(i) {
     data.frame(
       framework = i$framework %||% NA_character_,
       variation = i$slug %||% NA_character_,
-      version   = i$versionNumber %||% NA_integer_,
+      version = i$versionNumber %||% NA_integer_,
       stringsAsFactors = FALSE
     )
   }))

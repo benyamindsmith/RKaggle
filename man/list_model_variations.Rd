@@ -7,12 +7,10 @@
 list_model_variations(model)
 }
 \arguments{
-\item{model}{`"owner/model"` or a `https://www.kaggle.com/models/owner/model`
-link.}
+\item{model}{`"owner/model"` or a `https://www.kaggle.com/models/owner/model` link.}
 }
 \value{
-A data frame with columns `framework`, `variation`, `version`
-  (latest version number) and `handle`.
+A data frame with columns `framework`, `variation`, `version` (latest version number) and `handle`.
 }
 \description{
 Lists every framework/variation of a public Kaggle model, to help find the
